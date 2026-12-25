@@ -219,6 +219,9 @@ select.lt{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 @media (max-width:820px){.lin{grid-template-columns:minmax(0,1fr)}}
 .gt{font:600 13px var(--f-disp);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:20px 0 6px}
 .chart.clic{cursor:zoom-in}
+:root{--det:rgba(74,88,102,.13)}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--det:rgba(179,191,203,.16)}}
+.chart text.fest{font:500 10.5px var(--f-body);fill:var(--ink-2)}
+.legend .rayado{background:repeating-linear-gradient(135deg,var(--ink-3) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 1px var(--line)}
 .amp{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:500 12px var(--f-body);color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}.amp svg{width:11px;height:11px}.amp:hover{color:var(--ink);border-color:var(--ink-3)}
 .amp:focus-visible,.fbar input:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
 .sinreg{display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:13px;background:var(--na-bg);border-radius:6px}
@@ -270,7 +273,7 @@ select.lt{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 
   <section id="s-op" aria-labelledby="hOp">
     <div class="sec-head"><div><h2 id="hOp">Condición operativa · SCADA</h2><p id="opSub"></p></div>
-      <div class="legend"><span><i style="background:var(--s1)"></i>Tratayén</span><span><i style="background:var(--s2)"></i>Salliqueló</span><span>línea = promedio diario · banda = mín–máx diario · valores = promedio (mín–máx) del período</span></div></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Tratayén</span><span><i style="background:var(--s2)"></i>Salliqueló</span><span>línea = promedio diario · banda = mín–máx diario · valores = promedio (mín–máx) del período</span><span><span class="bx" style="background:var(--det)"></span>equipo detenido</span><span><span class="bx rayado"></span>sin registro</span></div></div>
     <div class="chips2" id="sysNav" style="margin-bottom:12px"></div>
     <div class="fbar panel" id="opBar"></div>
     <div id="sysWrap" style="display:flex;flex-direction:column;gap:16px"></div>
@@ -308,12 +311,15 @@ select.lt{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
   <dt>Fuentes</dt><dd>Informes predictivos de condición operativa TC1 Tratayén y Salliqueló (ene–jun 2026) · HistoryView (año 2026) · Tablero de Confiabilidad y Disponibilidad GPM (novedades de paradas) · Informe predictivo de análisis de aceite (YPF AUCTOR, ago-2026) · Muestra YPF 141565 (Tratayén, oct-2026).</dd>
   <dt>Datos</dt><dd id="fuenteDatos"></dd>
 </dl></footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="rayTTY" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.5" height="8" fill="var(--s1)" opacity=".22"/></pattern>
+  <pattern id="raySQL" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.5" height="8" fill="var(--s2)" opacity=".26"/></pattern></defs></svg>
 <div id="visor" role="dialog" aria-modal="true" aria-labelledby="vTit" hidden>
   <div class="vcab"><div><div class="eyebrow" id="vSis"></div><h2 id="vTit"></h2></div><div class="vac"><button class="btn" id="vCsv">Descargar CSV</button><button class="btn" id="vX">Cerrar ✕</button></div></div>
   <div class="vctl"><label>Variable <select class="lt" id="vSel"></select></label><label>Comparar con <select class="lt" id="vCmp"></select></label><div class="chips" id="vPl"></div></div>
   <div class="fbar" id="vBar"></div>
   <div class="vcue"><div class="chart" id="vG1"></div><div id="vC2" hidden><h4 class="gt" id="vT2"></h4><div class="chart" id="vG2"></div></div><div class="chart" id="vOv"></div></div>
-  <p class="note vay">Arrastrá sobre el gráfico para acercar un tramo, o mové la ventana del panorama para desplazarte en el tiempo. Rueda: acercar o alejar. Doble clic: todo el período. Línea = promedio diario; banda = mínimo a máximo del día.</p>
+  <p class="note vay">Arrastrá sobre el gráfico para acercar un tramo, o mové la ventana del panorama para desplazarte en el tiempo. Rueda: acercar o alejar. Doble clic: todo el período. Línea = promedio diario; banda = mínimo a máximo del día. Gris = equipo detenido; rayado = sin registro.</p>
   <div class="tbl-wrap"><table id="vTab"></table></div>
 </div>
 <div class="tip" id="tip" hidden></div>
@@ -503,6 +509,24 @@ function ejeFechas(svg, X, dom, W, H, m){
 }
 const sumaD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 
+/* franjas de días sin dibujar: gris = equipo detenido (0 h en el día); rayado = sin registro en el SCADA */
+function estadoDia(p, d){ const S = SD(p); S.idx = S.idx || Object.fromEntries(S.dias.map((q, i) => [q, i])); const i = S.idx[iso(d)]; return i == null || !S.hreg[i] ? "sinreg" : !S.hop[i] ? "det" : null; }
+const ESTDIA = {det: "equipo detenido", sinreg: "sin registro"};
+function tramosEstado(p, dom){ const out = []; for (let d = dom[0]; d <= dom[1]; d = sumaD(d, 1)){ const e = estadoDia(p, d), u = out[out.length - 1]; if (!e) continue; if (u && u.e === e && +sumaD(u.b, 1) === +d) u.b = d; else out.push({e, a: d, b: d}); } return out; }
+function franjas(svg, X, dom, y, h, ps, o = {}){
+  const rot = [], ts = ps.flatMap(p => tramosEstado(p, dom).filter(t => !(o.sinDet && t.e === "det")).map(t => { const xa = X(+t.a - 432e5), w = X(+t.b + 432e5) - xa;
+    el("rect", {x: xa, y, width: w, height: h, fill: t.e === "det" ? "var(--det)" : `url(#ray${p})`, "data-est": t.e}, svg); return {p, e: t.e, xa, w}; }));
+  if (o.sinTexto) return;
+  /* la etiqueta va donde no pisa curvas ni otras etiquetas; si no hay lugar queda el color y el detalle del cursor */
+  const libre = c => !rot.some(r => c.x0 < r.x1 && c.x1 > r.x0 && c.y0 < r.y1 && c.y1 > r.y0) && !(o.choca && o.choca(c));
+  ts.sort((a, b) => a.e === b.e ? 0 : a.e === "det" ? -1 : 1).forEach(t => {
+    const l = o.corto ? (t.e === "det" ? "Equipo detenido" : "Sin registro") : PLANTAS[t.p].nombre + (t.e === "det" ? " detenido" : " sin registro"), L = l.length * 5.8 + 8, cs = [];
+    const pos = [.5, .25, .75, .1, .9].map(k => t.xa + t.w * k);
+    if (t.w >= L) pos.forEach(cx => { if (cx - L / 2 >= t.xa - 1 && cx + L / 2 <= t.xa + t.w + 1) [y + 2, y + h - 18].forEach(yy => cs.push({x0: cx - L / 2, x1: cx + L / 2, y0: yy, y1: yy + 16, cx})); });
+    if (t.w >= 12 && h >= L) pos.forEach(cx => { if (cx - 6 >= t.xa - 1 && cx + 6 <= t.xa + t.w + 1) [y + 3, y + h - L - 3].forEach(yy => cs.push({x0: cx - 6, x1: cx + 6, y0: yy, y1: yy + L, cx, v: 1})); });
+    const c = cs.find(libre); if (!c) return; rot.push(c);
+    const q = el("text", c.v ? {x: c.cx + 3.5, y: (c.y0 + c.y1) / 2, "text-anchor": "middle", transform: `rotate(-90 ${c.cx + 3.5} ${(c.y0 + c.y1) / 2})`, class: "fest"} : {x: c.cx, y: c.y0 + 12, "text-anchor": "middle", class: "fest"}, svg); q.textContent = l; }); }
+
 /* ---------- gráfico de líneas temporal ---------- */
 function lineChart(host, o){
   host.innerHTML = "";
@@ -537,7 +561,8 @@ function lineChart(host, o){
     let lastX = -1e9; const ord = [...show].sort((a, b) => a - b); ord.forEach(i => { if (X(i) - lastX < 70 || (i !== n - 1 && X(n - 1) - X(i) < 80)) return; lastX = X(i); const t = el("text", {x: X(i), y: H - 6, "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle"}, svg); t.textContent = fD(new Date(o.seqT[i])); });
   }
   const d0 = new Date(x0), d1 = new Date(x1); const months = o.seqT ? [] : [];
-  if (o.dom) ejeFechas(svg, X, o.dom, W, H, m);
+  if (o.dom){ if (o.plantas) franjas(svg, X, o.dom, m.t, H - m.b - m.t, o.plantas, {sinDet: o.sinDet, choca: c => o.series.some(q => q.pts.some((p, i) => { const x = X(+p[0]); if (x < c.x0 - 4 || x > c.x1 + 4) return false;
+    const n = q.pts[i + 1], vs = [p[1], p[4], p[5], n && n[0] - p[0] < 13e7 ? n[1] : null].filter(z => z != null).map(Y); return Math.min(...vs) < c.y1 + 3 && Math.max(...vs) > c.y0 - 3; }))}); ejeFechas(svg, X, o.dom, W, H, m); }
   if (!o.seqT && !o.dom)
   for (let d = new Date(d0.getFullYear(), d0.getMonth() + 1, 1); d <= d1; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) months.push(d);
   const every = Math.max(1, Math.ceil(months.length / Math.max(2, Math.floor((W - m.l) / 62))));
@@ -558,12 +583,12 @@ function lineChart(host, o){
   // capa de hover
   const cross = el("line", {y1: m.t, y2: H - m.b, stroke: "var(--ink-3)", "stroke-width": 1, visibility: "hidden"}, svg);
   const hit = el("rect", {x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: "transparent"}, svg);
-  const allT = [...new Set(xs)].sort((a, b) => a - b);
+  const allT = o.dom ? Array.from({length: Math.round((o.dom[1] - o.dom[0]) / 864e5) + 1}, (_, i) => +sumaD(o.dom[0], i)) : [...new Set(xs)].sort((a, b) => a - b);
   hit.addEventListener("mousemove", ev => {
     const r = svg.getBoundingClientRect(), mx = (ev.clientX - r.left) * W / r.width;
     let best = allT[0]; allT.forEach(t => { if (Math.abs(X(t) - mx) < Math.abs(X(best) - mx)) best = t; });
     cross.setAttribute("x1", X(best)); cross.setAttribute("x2", X(best)); cross.setAttribute("visibility", "visible");
-    const rows = o.series.map(s => { const p = s.pts.filter(q => q[0].getTime() === best); return p.length ? p.map(q => `<div><span class="sw" style="background:${s.color}"></span>${esc(s.name)} <b>${fmt(q[1])}</b> ${o.unit || ""}${q[4] != null ? ` <span style="opacity:.75">(${fmt(q[4])}–${fmt(q[5])})</span>` : ""}${q[2] ? " · " + q[2] : ""}</div>`).join("") : ""; }).join("");
+    const rows = o.series.map(s => { const p = s.pts.filter(q => q[0].getTime() === best); return p.length ? p.map(q => `<div><span class="sw" style="background:${s.color}"></span>${esc(s.name)} <b>${fmt(q[1])}</b> ${o.unit || ""}${q[4] != null ? ` <span style="opacity:.75">(${fmt(q[4])}–${fmt(q[5])})</span>` : ""}${q[2] ? " · " + q[2] : ""}</div>`).join("") : s.p && estadoDia(s.p, new Date(best)) ? `<div><span class="sw" style="background:${s.color}"></span>${esc(s.name)}: ${ESTDIA[estadoDia(s.p, new Date(best))]}</div>` : ""; }).join("");
     showTip(host, X(best) * r.width / W, m.t, `<div style="margin-bottom:2px">${fD(o.seqT ? new Date(o.seqT[best]) : new Date(best))}</div>${rows}`);
   });
   hit.addEventListener("mouseleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
@@ -737,12 +762,12 @@ const VARS = () => SCADA.flatMap(s => s.vars.map(v => Object.assign({s}, v)));
 function alarmaDe(tag){ const k = Object.keys(VIB_TAGS).find(q => VIB_TAGS[q].includes(tag)); return k ? VIB_PUNTOS.find(p => p.k === k) : null; }
 function grafVar(h, tag, w, alto, o = {}){ const v = VARS().find(q => q.tag === tag);
   lineChart(h, Object.assign({h: alto, dom: w, unit: v.u, gapDays: 1.5, aria: v.n, zero: tag === "hop", yMax: tag === "hop" ? 24 : null,
-    series: (o.plantas || ["TTY", "SQL"]).map(p => ({name: PLANTAS[p].nombre, color: PC[p], band: tag !== "hop", pts: serie(p, tag)}))}, o.extra || {})); }
+    plantas: o.plantas || ["TTY", "SQL"], sinDet: tag === "hop", series: (o.plantas || ["TTY", "SQL"]).map(p => ({p, name: PLANTAS[p].nombre, color: PC[p], band: tag !== "hop", pts: serie(p, tag)}))}, o.extra || {})); }
 function drawSCADA(){
   document.querySelectorAll("#sysWrap .chart.clic").forEach(h => grafVar(h, h.dataset.tag, win, h.closest(".una") ? 260 : 230));
   document.querySelectorAll("#sysWrap .vs[data-st]").forEach(h => { h.innerHTML = ["TTY", "SQL"].map(p => stLine(p, h.dataset.st, win)).join(""); });
   document.querySelectorAll(".hmc").forEach(h => heatT5(h, h.dataset.p));
-  const lg = $("#hmLeg"); if (lg) lg.innerHTML = `<span><span class="bx" style="background:${divColor(-100)}"></span>−100 °C o menos</span><span><span class="bx" style="background:${divColor(0)}"></span>0</span><span><span class="bx" style="background:${divColor(100)}"></span>+100 °C o más</span><span><span class="bx" style="background:transparent;box-shadow:inset 0 0 0 1px var(--line)"></span>sin operación</span>`;
+  const lg = $("#hmLeg"); if (lg) lg.innerHTML = `<span><span class="bx" style="background:${divColor(-100)}"></span>−100 °C o menos</span><span><span class="bx" style="background:${divColor(0)}"></span>0</span><span><span class="bx" style="background:${divColor(100)}"></span>+100 °C o más</span><span><span class="bx" style="background:var(--det)"></span>equipo detenido</span><span><span class="bx rayado"></span>sin registro</span>`;
 }
 function divColor(v){ const t = Math.max(-1, Math.min(1, v / 100)), pc = Math.round(Math.abs(t) * 85);
   return t < 0 ? `color-mix(in oklab, #2a78d6 ${pc}%, var(--hm-mid))` : `color-mix(in oklab, #d64545 ${pc}%, var(--hm-mid))`; }
@@ -751,7 +776,7 @@ function heatT5(host, p){
   const cw = (W - m.l - m.r) / n, idx = Object.fromEntries(S.dias.map((d, i) => [d, i])), svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Desvío de termocuplas " + PLANTAS[p].nombre}, host);
   const dia = i => iso(sumaD(win[0], i));
   if (!S.dias.some((d, i) => S.hop[i] && D(d) >= win[0] && D(d) <= win[1])){ host.innerHTML = `<div class="sinreg" style="height:64px">Sin registros en operación en el período elegido</div>`; return; }
-  ejeFechas(svg, t => m.l + ((t - win[0]) / 864e5 + .5) * cw, win, W, H, m);
+  const Xh = t => m.l + ((t - win[0]) / 864e5 + .5) * cw; franjas(svg, Xh, win, 0, 17 * rh, [p], {corto: true}); ejeFechas(svg, Xh, win, W, H, m);
   for (let k = 0; k < 17; k++){ const dv = S.t5dev["AN_T5_TC" + (k + 1)];
     const t = el("text", {x: m.l - 6, y: k * rh + rh - 3, "text-anchor": "end", style: "font-size:10px"}, svg); t.textContent = "TC" + (k + 1);
     for (let i = 0; i < n; i++){ const v = dv[idx[dia(i)]]; if (v == null) continue; el("rect", {x: m.l + i * cw, y: k * rh, width: Math.max(cw - .3, .6), height: rh - 1, fill: divColor(v)}, svg); } }
@@ -759,7 +784,7 @@ function heatT5(host, p){
   hit.addEventListener("mousemove", ev => { const r = svg.getBoundingClientRect(), mx = (ev.clientX - r.left) * W / r.width, my = (ev.clientY - r.top) * H / r.height;
     const i = Math.floor((mx - m.l) / cw), k = Math.floor(my / rh); if (i < 0 || i >= n || k < 0 || k > 16) return hideTip();
     const v = S.t5dev["AN_T5_TC" + (k + 1)][idx[dia(i)]];
-    showTip(host, (m.l + i * cw) * r.width / W, k * rh * r.height / H, `<div>${fD(D(dia(i)))} · TC${k + 1}</div><div>${v == null ? "Sin operación o sin registro" : `Desvío <b>${v > 0 ? "+" : ""}${fmt(v)}</b> °C vs mediana del resto`}</div>`); });
+    showTip(host, (m.l + i * cw) * r.width / W, k * rh * r.height / H, `<div>${fD(D(dia(i)))} · TC${k + 1}</div><div>${v == null ? (ESTDIA[estadoDia(p, D(dia(i)))] || "sin dato").replace(/^./, c => c.toUpperCase()) : `Desvío <b>${v > 0 ? "+" : ""}${fmt(v)}</b> °C vs mediana del resto`}</div>`); });
   hit.addEventListener("mouseleave", hideTip);
 }
 
@@ -805,6 +830,7 @@ function panorama(){
   const h = $("#vOv"), T = DOM(), tot = nDias(T); h.innerHTML = ""; const W = Math.max(h.clientWidth, 260), H = 64, L = 40, A = W - 50, svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Panorama del año con la ventana visible"}, h);
   const X = d => L + (d - T[0]) / 864e5 / tot * A, ss = VS.pl.map(p => [p, serie(p, VS.tag)]), ys = ss.flatMap(([, q]) => q.map(z => z[1])); if (!ys.length) return;
   const lo = Math.min(...ys), hi = Math.max(...ys), Y = v => 42 - (v - lo) / (hi - lo || 1) * 36;
+  franjas(svg, t => X(new Date(+t + 432e5)), T, 4, 40, VS.pl, {sinTexto: true, sinDet: VS.tag === "hop"});
   ejeFechas(svg, X, T, W, H, {l: L, r: 10, t: 4, b: 20});
   ss.forEach(([p, q]) => el("path", {d: q.map((z, i) => (i && z[0] - q[i - 1][0] < 13e7 ? "L" : "M") + X(z[0]).toFixed(1) + "," + Y(z[1]).toFixed(1)).join(""), fill: "none", stroke: PC[p], "stroke-width": 1.2}, svg));
   const r = el("rect", {y: 3, height: 42, rx: 3, fill: "var(--s1)", "fill-opacity": .14, stroke: "var(--s1)", "stroke-width": 1.5}, svg), b1 = el("rect", {y: 13, width: 6, height: 22, rx: 3, fill: "var(--s1)"}, svg), b2 = el("rect", {y: 13, width: 6, height: 22, rx: 3, fill: "var(--s1)"}, svg);

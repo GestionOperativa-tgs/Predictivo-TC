@@ -10,6 +10,7 @@ Tablero web (GitHub Pages) del seguimiento predictivo de los turbocompresores TC
 ## Gráficos
 - Cada sistema se arma con `grupos` en la constante `SCADA`: un grupo es una línea, con uno o dos gráficos.
 - La barra de fechas de Condición operativa mueve todos los gráficos juntos.
+- Los días sin línea se marcan solos: gris = equipo detenido (0 h en marcha), rayado = sin registro en el SCADA. No se completan valores.
 - **Visor:** un clic en un gráfico lo abre a pantalla completa, con rango de fechas, panorama del año, comparación con otra variable y descarga CSV. Trabaja con los agregados diarios de `scada_<período>.js`; el detalle horario está en el Historizador.
 
 ## Archivos
