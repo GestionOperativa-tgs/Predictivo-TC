@@ -85,7 +85,10 @@ section>h2,.sec-head h2{font:700 20px/1.2 var(--f-disp);margin:0;letter-spacing:
 .chart{position:relative;width:100%}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart text{font-family:var(--f-num);font-size:11px;fill:var(--ink-3)}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--panel);font:12px/1.4 var(--f-body);padding:8px 10px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--panel);font:12px/1.4 var(--f-body);padding:8px 10px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-100%);z-index:30}
+.tip.txt{white-space:normal;width:max-content;max-width:min(340px,calc(100vw - 24px))}
+.mot{display:inline-block;cursor:help;border-radius:999px}.mot:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.nov{margin:6px 0 0;padding:0;list-style:none}.nov li{padding:3px 0;border-top:1px solid var(--line)}
 .tip b{font-family:var(--f-num);font-weight:500}
 .zero{position:absolute;left:0;right:0;top:34%;text-align:center;font:600 13px var(--f-disp);letter-spacing:.06em;text-transform:uppercase;color:var(--ok);pointer-events:none}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--ink-2);flex-wrap:wrap;margin-bottom:2px}
@@ -167,7 +170,7 @@ select.lt{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .semtab td.c{text-align:center;width:150px}
 .semtab a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--ink-3)}
 .semtab tr.g td{padding-top:10px}
-.sys{scroll-margin-top:12px}
+.sys{scroll-margin-top:76px}
 .sys .ph{margin-bottom:4px}
 .sys .desc{margin:2px 0 10px;color:var(--ink-2);font-size:13px}
 .db{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:0 14px;align-items:center}
@@ -212,7 +215,24 @@ select.lt{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .src .freq{font:500 11px var(--f-disp);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 #tabHal td.l:nth-child(2){white-space:nowrap}
 @media (max-width:640px){.semtab td.c{width:auto;padding:6px 2px}.semtab .pill{font-size:10px;padding:3px 6px}}
-.sm2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px 18px}
+.lin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}.lin.una{grid-template-columns:minmax(0,1fr)}
+@media (max-width:820px){.lin{grid-template-columns:minmax(0,1fr)}}
+.gt{font:600 13px var(--f-disp);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:20px 0 6px}
+.chart.clic{cursor:zoom-in}
+.amp{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:500 12px var(--f-body);color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}.amp svg{width:11px;height:11px}.amp:hover{color:var(--ink);border-color:var(--ink-3)}
+.amp:focus-visible,.fbar input:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.sinreg{display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:13px;background:var(--na-bg);border-radius:6px}
+.fbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+#opBar{position:sticky;top:0;z-index:1;padding:8px 12px;margin-bottom:12px}
+@media (max-width:640px){#opBar{position:static}.sys{scroll-margin-top:12px}}
+.mov{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.mov label,.vctl label{font-size:13px;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px}
+.mov input{font:500 13px var(--f-body);padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}.btn:disabled{opacity:.4;cursor:default}
+#visor{position:fixed;inset:0;z-index:20;background:var(--panel);display:flex;flex-direction:column;gap:10px;padding:14px max(20px,env(safe-area-inset-right,0px)) 14px max(20px,env(safe-area-inset-left,0px));overflow:auto}
+#visor h2{font:700 24px/1.15 var(--f-disp);margin:4px 0 0}.vcab{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.vac{display:flex;gap:8px;flex:none}
+.vctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.vctl select{max-width:300px}
+.vcue{flex:1 0 320px;min-height:320px;display:flex;flex-direction:column;gap:8px}#vOv{flex:none;height:64px}.vcue .gt{margin:4px 0}.vay{margin:0}
+#visor table{font-size:13px}#visor td{padding:4px 8px}
+@media (max-width:640px){#visor{padding-inline:12px}.vcab{flex-wrap:wrap}.vctl select{max-width:200px}}
 .vc{border-top:1px solid var(--grid);padding-top:8px;min-width:0}
 .vh{display:flex;align-items:baseline;gap:2px}.vh b{font:600 14px var(--f-disp)}
 .vs{display:flex;flex-wrap:wrap;gap:2px 12px;font:400 11.5px var(--f-num);color:var(--ink-2);margin:3px 0 4px}.vs b{font-weight:500;color:var(--ink)}
@@ -238,7 +258,7 @@ select.lt{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 </header>
 <main class="wrap">
   <nav class="toc" aria-label="Secciones" style="margin-top:0">
-    <a href="#s-res">Resumen</a><a href="#s-op">Condición operativa</a><a href="#s-vib">Vibraciones</a><a href="#s-ace">Análisis de aceite</a><a href="#s-hal">Hallazgos</a><a href="#s-src">Fuentes</a>
+    <a href="#s-res">Resumen</a><a href="#s-op">Condición operativa</a><a href="#s-ace">Análisis de aceite</a><a href="#s-hal">Hallazgos</a><a href="#s-src">Fuentes</a>
   </nav>
 
   <section id="s-res" aria-labelledby="hRes">
@@ -252,33 +272,17 @@ select.lt{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
     <div class="sec-head"><div><h2 id="hOp">Condición operativa · SCADA</h2><p id="opSub"></p></div>
       <div class="legend"><span><i style="background:var(--s1)"></i>Tratayén</span><span><i style="background:var(--s2)"></i>Salliqueló</span><span>línea = promedio diario · banda = mín–máx diario · valores = promedio (mín–máx) del período</span></div></div>
     <div class="chips2" id="sysNav" style="margin-bottom:12px"></div>
+    <div class="fbar panel" id="opBar"></div>
     <div id="sysWrap" style="display:flex;flex-direction:column;gap:16px"></div>
   </section>
 
-  <section id="s-vib" aria-labelledby="hVib">
-    <div class="sec-head"><div><h2 id="hVib">Relevamiento de vibraciones</h2><p id="vibSub">Medición periódica con equipo portátil, planilla VIBR TTCC.</p></div>
-      <div class="seg" id="vibSeg" role="group" aria-label="Planta"><button aria-pressed="true" data-p="TTY">Tratayén</button><button aria-pressed="false" data-p="SQL">Salliqueló</button></div></div>
-    <div class="grid2">
-      <div class="panel"><div class="ph"><h3>Último relevamiento · % del valor de alarma</h3><span class="cnt" id="vibFecha"></span></div>
-        <div class="legend" style="margin:8px 0"><span><i style="background:var(--s3)"></i>Eje X / sonda A</span><span><i style="background:var(--s4)"></i>Eje Y / sonda B</span><span><span class="dash"></span>Atención 60 %</span><span><span class="solid"></span>Alarma 100 %</span></div>
-        <div class="chart" id="vibPct"></div></div>
-      <div class="panel"><div class="ph"><h3>Lectura del relevamiento</h3></div>
-        <div class="kpis" id="vibKpis"></div>
-        <p class="note" id="vibNote"></p></div>
-    </div>
-    <div class="ph" style="margin:16px 0 8px"><h3 style="font:600 16px var(--f-disp);margin:0">Tendencia por punto de medición</h3><span class="cnt">escala ajustada a los datos · alarma y paro en el encabezado</span></div>
-    <div class="sm" id="vibSm"></div>
-  </section>
-
   <section id="s-ace" aria-labelledby="hAce">
-    <div class="sec-head"><div><h2 id="hAce">Análisis de aceite</h2><p>Laboratorio YPF AUCTOR · últimas 6 muestras por equipo, contra los valores de alarma (Mín/Máx) de cada lubricante.</p></div></div>
+    <div class="sec-head"><div><h2 id="hAce">Análisis de aceite</h2><p>Laboratorio YPF AUCTOR · muestras por equipo, contra los valores de alarma (Mín/Máx) de cada lubricante.</p></div></div>
     <div id="aceCards" style="display:flex;flex-direction:column;gap:16px"></div>
-    <div class="grid2" style="margin-top:16px">
-      <div class="panel"><div class="ph"><h3>Viscosidad a 40 °C</h3><span class="cnt">banda = rango de alarma del lubricante</span></div><div class="grid2" style="gap:10px;margin-top:8px"><div><div class="lbl">Tratayén · EP 32</div><div class="chart" id="viscTTY"></div></div><div><div class="lbl">Salliqueló · EP 46</div><div class="chart" id="viscSQL"></div></div></div></div>
-      <div class="panel"><div class="ph"><h3>Tendencia de sodio y níquel</h3><span class="cnt">ppm · ambas plantas</span></div>
-        <div class="legend" style="margin:8px 0"><span><i style="background:var(--s1)"></i>Tratayén</span><span><i style="background:var(--s2)"></i>Salliqueló</span></div>
-        <div class="grid2" style="gap:10px"><div><div class="lbl">Sodio (Na) · límite 30</div><div class="chart" id="naChart"></div></div><div><div class="lbl">Níquel (Ni) · límite 5</div><div class="chart" id="niChart"></div></div></div></div>
-    </div>
+    <div class="panel" style="margin-top:16px"><div class="ph"><h3>Viscosidad a 40 °C</h3><span class="cnt">banda = rango de alarma del lubricante</span></div><div class="lin" style="margin-top:8px"><div><div class="lbl">Tratayén · EP 32</div><div class="chart" id="viscTTY"></div></div><div><div class="lbl">Salliqueló · EP 46</div><div class="chart" id="viscSQL"></div></div></div></div>
+    <div class="panel" style="margin-top:16px"><div class="ph"><h3>Tendencia de sodio y níquel</h3><span class="cnt">ppm · ambas plantas</span></div>
+      <div class="legend" style="margin:8px 0"><span><i style="background:var(--s1)"></i>Tratayén</span><span><i style="background:var(--s2)"></i>Salliqueló</span></div>
+      <div class="lin"><div><div class="lbl">Sodio (Na) · límite 30</div><div class="chart" id="naChart"></div></div><div><div class="lbl">Níquel (Ni) · límite 5</div><div class="chart" id="niChart"></div></div></div></div>
     <div class="panel" style="margin-top:16px"><div class="ph"><h3>Ensayos complementarios de oxidación</h3><span class="cnt">RPVOT · RULER · MPC</span></div>
       <div class="legend" style="margin:8px 0"><span><i class="mark" style="background:var(--s1)"></i>Tratayén</span><span><i class="mark" style="background:var(--s2)"></i>Salliqueló</span><span><span class="solid"></span>Límite de alarma</span><span>zona sombreada = fuera de límite</span></div>
       <div class="bul" id="oxBul"></div>
@@ -294,25 +298,33 @@ select.lt{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
     <div class="sec-head"><div><h2 id="hSrc">Fuentes de datos</h2><p>Qué alimenta cada tema y con qué frecuencia.</p></div></div>
     <div class="src">
       <div class="panel"><span class="freq">Por período · CSV</span><h3>Condición operativa</h3><p>Export HistoryView (Unit 1) de cada planta. Se procesa a un archivo de datos del repositorio con las tendencias por sistema.</p></div>
-      <div class="panel"><span class="freq">Por relevamiento · Google Sheets</span><h3>Vibraciones</h3><p>Pestaña VIBRACIONES: una fila por medición y planta, con los 20 puntos y los límites de alarma y paro.</p></div>
       <div class="panel"><span class="freq">Por muestra · Google Sheets</span><h3>Análisis de aceite</h3><p>Pestaña ACEITE: una fila por muestra (informe YPF AUCTOR). Pestaña OXIDACION para RPVOT, RULER y MPC.</p></div>
       <div class="panel"><span class="freq">Continuo · Google Sheets</span><h3>Hallazgos</h3><p>Pestaña HALLAZGOS: acción, responsable y estado (Pendiente / En curso / Programado / Cerrado / A definir).</p></div>
+      <div class="panel"><span class="freq">Mensual · Google Sheets</span><h3>Novedades de paradas</h3><p>Eventos de turbocompresores cargados en el tablero de Confiabilidad y Disponibilidad.</p></div>
     </div>
   </section>
 </main>
 <footer class="wrap"><dl>
-  <dt>Fuentes</dt><dd>Informes predictivos de condición operativa TC1 Tratayén y Salliqueló (ene–jun 2026) · Informe trimestral predictivo GPM (vibraciones) · Informe predictivo de análisis de aceite (YPF AUCTOR, ago-2026).</dd>
+  <dt>Fuentes</dt><dd>Informes predictivos de condición operativa TC1 Tratayén y Salliqueló (ene–jun 2026) · HistoryView (año 2026) · Tablero de Confiabilidad y Disponibilidad GPM (novedades de paradas) · Informe predictivo de análisis de aceite (YPF AUCTOR, ago-2026) · Muestra YPF 141565 (Tratayén, oct-2026).</dd>
   <dt>Datos</dt><dd id="fuenteDatos"></dd>
 </dl></footer>
+<div id="visor" role="dialog" aria-modal="true" aria-labelledby="vTit" hidden>
+  <div class="vcab"><div><div class="eyebrow" id="vSis"></div><h2 id="vTit"></h2></div><div class="vac"><button class="btn" id="vCsv">Descargar CSV</button><button class="btn" id="vX">Cerrar ✕</button></div></div>
+  <div class="vctl"><label>Variable <select class="lt" id="vSel"></select></label><label>Comparar con <select class="lt" id="vCmp"></select></label><div class="chips" id="vPl"></div></div>
+  <div class="fbar" id="vBar"></div>
+  <div class="vcue"><div class="chart" id="vG1"></div><div id="vC2" hidden><h4 class="gt" id="vT2"></h4><div class="chart" id="vG2"></div></div><div class="chart" id="vOv"></div></div>
+  <p class="note vay">Arrastrá sobre el gráfico para acercar un tramo, o mové la ventana del panorama para desplazarte en el tiempo. Rueda: acercar o alejar. Doble clic: todo el período. Línea = promedio diario; banda = mínimo a máximo del día.</p>
+  <div class="tbl-wrap"><table id="vTab"></table></div>
+</div>
 <div class="tip" id="tip" hidden></div>
 <!-- Condición operativa: un archivo por período (generado con build_scada.py) -->
-<script src="scada_2026-S1.js"></script>
+<script src="scada_2026.js"></script>
 <!-- Copia de respaldo de la base (si falla el Google Sheets) -->
 <script src="embebido.js"></script>
 <script>
 /* Datos del prototipo — Predictivo de Turbocompresores GPM
    Fuentes: Informe_Predictivo_TC_TTY_GPM_1 / _SQL_GPM_1 (SCADA HistoryView, ene–jun 2026),
-   INFORME_TRIMESTRAL_PREDICTIVO_GPM (relevamiento de vibraciones), Informe_Predictivo_Aceite_GPM_2 (YPF AUCTOR). */
+   Informe_Predictivo_Aceite_GPM_2 (YPF AUCTOR). */
 const PLANTAS = {
   TTY: { nombre: "Tratayén", eq: "TC1 · Solar Mars 100" },
   SQL: { nombre: "Salliqueló", eq: "TC1 · Solar Mars 100" }
@@ -320,77 +332,71 @@ const PLANTAS = {
 
 /* Condición operativa: un bloque por sistema, igual que el informe.
    v: [promedio, mínimo, máximo] en operación (Ngp > 5 %). est: ok | warn */
-const PERIODO_ACTUAL = "2026-S1";
-const PERIODOS = {"2026-S1": "1er semestre 2026"};
+const PERIODO_ACTUAL = "2026";
+const PERIODOS = {"2026": "año 2026"};
 /* est / hz: semáforo y hallazgos del informe del período (T5 se recalcula con los datos) */
 const SCADA = [
  { id:"gen", c:"General", t:"Resumen operativo general", d:"Velocidad del generador de gas (Ngp) y de la turbina de potencia (Npt): regímenes de operación, arranques y paradas.",
-   vars:[ {n:"Velocidad Ngp", u:"%", tag:"AN_Ngp"}, {n:"Velocidad Npt", u:"%", tag:"AN_Npt"}, {n:"Horas en operación por día", u:"h", tag:"hop"} ],
+   grupos:[
+     {t:"Horas en operación", v:[{n:"Horas en operación por día", u:"h", tag:"hop"}]},
+     {t:"Velocidades", v:[{n:"Velocidad Ngp", u:"%", tag:"AN_Ngp"}, {n:"Velocidad Npt", u:"%", tag:"AN_Npt"}]} ],
    est:{TTY:"ok",SQL:"ok"},
-   hz:{TTY:"Compatibles con intervenciones programadas. Las caídas de Ngp y Npt corresponden a paros del equipo.",
-       SQL:"Compatible con mantenimiento programado."}},
+   hz:{TTY:"",
+       SQL:""}},
  { id:"t5", c:"Temperatura T5", t:"Turbina · Temperatura de escape (T5)", d:"T5 promedio y divergencia entre las 17 termocuplas. Evalúa cámara de combustión y sondas.",
-   vars:[ {n:"T5 promedio", u:"°C", tag:"AN_T5_Average_Temperature"},
-          {n:"Divergencia T5 (máx − mín)", u:"°C", tag:"div"} ],
+   grupos:[
+     {t:"Temperatura de escape", v:[{n:"T5 promedio", u:"°C", tag:"AN_T5_Average_Temperature"}, {n:"Divergencia T5 (máx − mín)", u:"°C", tag:"div"}]} ],
    est:{TTY:"ok",SQL:"warn"},
-   hz:{TTY:"En la parada del 12/04 se realizó la limpieza y mantenimiento de los 17 inyectores; desde entonces el reparto entre termocuplas se reacomoda y el T5 promedio se ubica en 713 °C.",
+   hz:{TTY:"En la parada del 12/04 se realizó la limpieza y mantenimiento de los 17 inyectores; desde entonces el reparto entre termocuplas se reacomoda y el T5 promedio se ubica en 710 °C.",
        SQL:"Termocupla TC1 con valores anormalmente bajos (prom. 32,7 °C vs 694,2 °C de mediana del resto) en 388 registros, 26/01–22/06. Compatible con lazo abierto o sonda F/S. Verificar lazo de medición."}},
  { id:"lub", c:"Lubricación", t:"Sistema de lubricación", d:"Presión de header, DP de filtro, nivel y temperaturas del aceite. Una lubricación insuficiente daña los cojinetes.",
-   vars:[ {n:"Presión header", u:"bar", tag:"AN_Lube_Oil_Header_Press"},
-          {n:"DP filtro de aceite", u:"bar", tag:"AN_Lube_Oil_Filter_DP"},
-          {n:"Nivel de tanque", u:"%", tag:"AN_Lube_Oil_Tank_Level"},
-          {n:"Temperatura de tanque", u:"°C", tag:"AN_Lube_Oil_Tank_Temp"},
-          {n:"Temperatura header", u:"°C", tag:"AN_Lube_Oil_Header_Temp"} ],
+   grupos:[
+     {t:"Presiones", v:[{n:"Presión header", u:"bar", tag:"AN_Lube_Oil_Header_Press"}, {n:"DP filtro de aceite", u:"bar", tag:"AN_Lube_Oil_Filter_DP"}]},
+     {t:"Temperaturas", v:[{n:"Temperatura de tanque", u:"°C", tag:"AN_Lube_Oil_Tank_Temp"}, {n:"Temperatura header", u:"°C", tag:"AN_Lube_Oil_Header_Temp"}]},
+     {t:"Nivel", v:[{n:"Nivel de tanque", u:"%", tag:"AN_Lube_Oil_Tank_Level"}]} ],
    est:{TTY:"ok",SQL:"ok"}, hz:{TTY:"Sin desvíos.",SQL:"El DP del filtro de aceite baja de 0,41 a 0,30 bar con el recambio de elementos filtrantes en la parada programada del 31/03–08/04."}},
  { id:"seal", c:"Seal gas", t:"Sello de gas (Seal Gas) · Compresor HPC", d:"Flujos de sello séptico, venteo primario, DP de seal gas y filtro, bomba de refuerzo. Detecta obstrucciones o fugas.",
-   vars:[ {n:"Flujo sello séptico · descarga", u:"m³/h", tag:"AN_HPC_Dis_Sept_Seal_Flow"},
-          {n:"Flujo sello séptico · succión", u:"m³/h", tag:"AN_HPC_Suc_Sept_Seal_Flow"},
-          {n:"Flujo secundario calculado · succión", u:"m³/h", tag:"AN_HPC_Suc_Sec_Calc_Flow"},
-          {n:"Presión venteo primario · descarga", u:"bar", tag:"AN_HPC_Dis_Pri_Vent_Press"},
-          {n:"Presión venteo primario · succión", u:"bar", tag:"AN_HPC_Suc_Pri_Vent_Press"},
-          {n:"DP seal gas", u:"bar", tag:"AN_HPC_Seal_Gas_DP"},
-          {n:"DP filtro seal gas", u:"bar", tag:"AN_HPC_Seal_Gas_Filter_DP"},
-          {n:"DP filtro aire · boost pump", u:"bar", tag:"AN_HPC_Seal_Boost_Pump_Air_Filter_DP"},
-          {n:"Flujo suministro aire · boost pump", u:"m³/h", tag:"AN_HPC_Seal_Boost_Pump_Air_Supply_Flow"},
-          {n:"Temperatura suministro seal gas", u:"°C", tag:"AN_Seal_Gas_Supply_Temp"} ],
-   est:{TTY:"ok",SQL:"ok"}, hz:{TTY:"DP del filtro de seal gas entre 0,26 y 0,41 bar (promedios mensuales), asociado al ingreso de líquido por la calidad del gas de los productores. Se gestiona con las rutinas de purgado de la planta.",SQL:"Sin desvíos."}},
+   grupos:[
+     {t:"Presiones diferenciales", v:[{n:"DP seal gas", u:"bar", tag:"AN_HPC_Seal_Gas_DP"}, {n:"DP filtro seal gas", u:"bar", tag:"AN_HPC_Seal_Gas_Filter_DP"}]},
+     {t:"Flujo de sello séptico", v:[{n:"Flujo sello séptico · succión", u:"m³/h", tag:"AN_HPC_Suc_Sept_Seal_Flow"}, {n:"Flujo sello séptico · descarga", u:"m³/h", tag:"AN_HPC_Dis_Sept_Seal_Flow"}]},
+     {t:"Venteo primario", v:[{n:"Presión venteo primario · succión", u:"bar", tag:"AN_HPC_Suc_Pri_Vent_Press"}, {n:"Presión venteo primario · descarga", u:"bar", tag:"AN_HPC_Dis_Pri_Vent_Press"}]},
+     {t:"Flujo secundario", v:[{n:"Flujo secundario calculado · succión", u:"m³/h", tag:"AN_HPC_Suc_Sec_Calc_Flow"}]},
+     {t:"Bomba de refuerzo (boost pump)", v:[{n:"DP filtro aire · boost pump", u:"bar", tag:"AN_HPC_Seal_Boost_Pump_Air_Filter_DP"}, {n:"Flujo suministro aire · boost pump", u:"m³/h", tag:"AN_HPC_Seal_Boost_Pump_Air_Supply_Flow"}]},
+     {t:"Temperatura", v:[{n:"Temperatura suministro seal gas", u:"°C", tag:"AN_Seal_Gas_Supply_Temp"}]} ],
+   est:{TTY:"ok",SQL:"ok"}, hz:{TTY:"DP del filtro de seal gas entre 0,26 y 0,41 bar (promedios mensuales), asociado al ingreso de líquido por la calidad del gas de los productores. Se gestiona con las rutinas de purgado de la planta.",SQL:"El DP del filtro de seal gas pasó de 0,15 a 0,40 bar desde el 01/10, después de la parada de septiembre."}},
  { id:"buf", c:"Buffer air", t:"Aire de sello (Buffer Air)", d:"DP del filtro de aire de sello y del buffer air del HPC. Detecta colmatación de filtros.",
-   vars:[ {n:"DP filtro buffer air", u:"bar", tag:"AN_Buffer_Air_Fltr_DP"},
-          {n:"DP buffer air HPC", u:"bar", tag:"AN_HPC_Buffer_Air_DP"} ],
+   grupos:[
+     {t:"Presiones diferenciales", v:[{n:"DP filtro buffer air", u:"bar", tag:"AN_Buffer_Air_Fltr_DP"}, {n:"DP buffer air HPC", u:"bar", tag:"AN_HPC_Buffer_Air_DP"}]} ],
    est:{TTY:"ok",SQL:"ok"}, hz:{TTY:"Sin desvíos.",SQL:"Sin desvíos."}},
  { id:"adm", c:"Admisión", t:"Admisión de aire", d:"Temperatura ambiente T1, presión de suministro de aire y DP de admisión y filtro. Ensuciamiento de filtros y rendimiento.",
-   vars:[ {n:"Temperatura ambiente T1", u:"°C", tag:"AN_T1_Temperature"},
-          {n:"Presión suministro de aire", u:"bar", tag:"AN_Air_Supply_Pressure"},
-          {n:"DP admisión", u:"mbar", tag:"AN_Turb_Air_Inlet_DP"},
-          {n:"DP filtro de admisión", u:"mbar", tag:"AN_Turb_Air_Inlet_Filter_DP"} ],
+   grupos:[
+     {t:"Presiones diferenciales", v:[{n:"DP admisión", u:"mbar", tag:"AN_Turb_Air_Inlet_DP"}, {n:"DP filtro de admisión", u:"mbar", tag:"AN_Turb_Air_Inlet_Filter_DP"}]},
+     {t:"Presión de suministro", v:[{n:"Presión suministro de aire", u:"bar", tag:"AN_Air_Supply_Pressure"}]},
+     {t:"Temperatura", v:[{n:"Temperatura ambiente T1", u:"°C", tag:"AN_T1_Temperature"}]} ],
    est:{TTY:"ok",SQL:"ok"}, hz:{TTY:"Sin desvíos.",SQL:"Sin desvíos."}},
  { id:"vib", c:"Vibraciones motor", t:"Vibraciones del motor (turbina)", d:"Vibración radial X/Y en los 5 cojinetes, velocidad de la caja auxiliar (AGB) y desplazamiento axial.",
-   vars:[ {n:"Cojinete 1 · X", u:"µm", tag:"AN_Eng_Brg_1X_Vib"},
-          {n:"Cojinete 1 · Y", u:"µm", tag:"AN_Eng_Brg_1Y_Vib"},
-          {n:"Cojinete 2 · X", u:"µm", tag:"AN_Eng_Brg_2X_Vib"},
-          {n:"Cojinete 2 · Y", u:"µm", tag:"AN_Eng_Brg_2Y_Vib"},
-          {n:"Cojinete 3 · X", u:"µm", tag:"AN_Eng_Brg_3X_Vib"},
-          {n:"Cojinete 3 · Y", u:"µm", tag:"AN_Eng_Brg_3Y_Vib"},
-          {n:"Cojinete 4 · X", u:"µm", tag:"AN_Eng_Brg_4X_Vib"},
-          {n:"Cojinete 4 · Y", u:"µm", tag:"AN_Eng_Brg_4Y_Vib"},
-          {n:"Cojinete 5 · X", u:"µm", tag:"AN_Eng_Brg_5X_Vib"},
-          {n:"Cojinete 5 · Y", u:"µm", tag:"AN_Eng_Brg_5Y_Vib"},
-          {n:"Vibración caja auxiliar (AGB)", u:"µm", tag:"AN_AGB_Vel"},
-          {n:"Desplazamiento axial", u:"µm", tag:"AN_Eng_GP_Ax_Disp"} ],
-   est:{TTY:"ok",SQL:"ok"}, hz:{TTY:"Máximos muy por debajo de la alarma del relevamiento (64 µm).",SQL:"Máximos muy por debajo de la alarma del relevamiento (64 µm)."}},
+   grupos:[
+     {t:"Cojinete 1", v:[{n:"Cojinete 1 · X", u:"µm", tag:"AN_Eng_Brg_1X_Vib"}, {n:"Cojinete 1 · Y", u:"µm", tag:"AN_Eng_Brg_1Y_Vib"}]},
+     {t:"Cojinete 2", v:[{n:"Cojinete 2 · X", u:"µm", tag:"AN_Eng_Brg_2X_Vib"}, {n:"Cojinete 2 · Y", u:"µm", tag:"AN_Eng_Brg_2Y_Vib"}]},
+     {t:"Cojinete 3", v:[{n:"Cojinete 3 · X", u:"µm", tag:"AN_Eng_Brg_3X_Vib"}, {n:"Cojinete 3 · Y", u:"µm", tag:"AN_Eng_Brg_3Y_Vib"}]},
+     {t:"Cojinete 4", v:[{n:"Cojinete 4 · X", u:"µm", tag:"AN_Eng_Brg_4X_Vib"}, {n:"Cojinete 4 · Y", u:"µm", tag:"AN_Eng_Brg_4Y_Vib"}]},
+     {t:"Cojinete 5", v:[{n:"Cojinete 5 · X", u:"µm", tag:"AN_Eng_Brg_5X_Vib"}, {n:"Cojinete 5 · Y", u:"µm", tag:"AN_Eng_Brg_5Y_Vib"}]},
+     {t:"Caja auxiliar", v:[{n:"Vibración caja auxiliar (AGB)", u:"µm", tag:"AN_AGB_Vel"}]},
+     {t:"Desplazamiento axial", v:[{n:"Desplazamiento axial", u:"µm", tag:"AN_Eng_GP_Ax_Disp"}]} ],
+   est:{TTY:"ok",SQL:"ok"}, hz:{TTY:"Máximos muy por debajo del valor de alarma (64 µm).",SQL:"Máximos muy por debajo del valor de alarma (64 µm)."}},
  { id:"hpc", c:"Compresor HPC", t:"Succión / descarga · Compresor HPC", d:"Presiones y temperaturas de succión y descarga, y vibración radial en succión y descarga del compresor.",
-   vars:[ {n:"Presión de succión", u:"bar", tag:"AN_HPC_Suction_Press"},
-          {n:"Presión de descarga", u:"bar", tag:"AN_HPC_Discharge_Press"},
-          {n:"Temperatura de succión", u:"°C", tag:"AN_HPC_Suction_Temp"},
-          {n:"Temperatura de descarga", u:"°C", tag:"AN_HPC_Discharge_Temp"},
-          {n:"Vibración succión · X", u:"µm", tag:"AN_HPC_Suc_X_Vib"},
-          {n:"Vibración succión · Y", u:"µm", tag:"AN_HPC_Suc_Y_Vib"},
-          {n:"Vibración descarga · X", u:"µm", tag:"AN_HPC_Dis_X_Vib"},
-          {n:"Vibración descarga · Y", u:"µm", tag:"AN_HPC_Dis_Y_Vib"} ],
+   grupos:[
+     {t:"Presiones", v:[{n:"Presión de succión", u:"bar", tag:"AN_HPC_Suction_Press"}, {n:"Presión de descarga", u:"bar", tag:"AN_HPC_Discharge_Press"}]},
+     {t:"Temperaturas", v:[{n:"Temperatura de succión", u:"°C", tag:"AN_HPC_Suction_Temp"}, {n:"Temperatura de descarga", u:"°C", tag:"AN_HPC_Discharge_Temp"}]},
+     {t:"Vibración en succión", v:[{n:"Vibración succión · X", u:"µm", tag:"AN_HPC_Suc_X_Vib"}, {n:"Vibración succión · Y", u:"µm", tag:"AN_HPC_Suc_Y_Vib"}]},
+     {t:"Vibración en descarga", v:[{n:"Vibración descarga · X", u:"µm", tag:"AN_HPC_Dis_X_Vib"}, {n:"Vibración descarga · Y", u:"µm", tag:"AN_HPC_Dis_Y_Vib"}]} ],
    est:{TTY:"ok",SQL:"ok"}, hz:{TTY:"Sin desvíos.",SQL:"Sin desvíos."}}
 ];
 
-/* Relevamiento de vibraciones (planilla VIBR TTCC). Puntos: X/Y por cojinete. */
+/* cada grupo es una línea del tablero: uno o dos gráficos */
+SCADA.forEach(s => { s.vars = s.grupos.flatMap(g => g.v); });
+
+/* Valores de alarma y paro de vibraciones por punto (se actualizan con LIMITES_VIB). */
 const VIB_PUNTOS = [
  {k:"c1",n:"Cojinete 1",u:"µm",ax:["X","Y"],alarma:64,paro:101},
  {k:"c2",n:"Cojinete 2",u:"µm",ax:["X","Y"],alarma:64,paro:79},
@@ -402,8 +408,8 @@ const VIB_PUNTOS = [
  {k:"ax",n:"Cojinete axial",u:"µm",ax:["A","B"],alarma:3,paro:4.5,abs:true},
  {k:"ca",n:"Caja auxiliar",u:"µm",ax:["—"],alarma:5.5,paro:7}
 ];
-/* VIB, ACEITE, valores de OXID y HALLAZGOS se cargan desde el Google Sheets (o la copia embebida) en prep() */
-let VIB = {}, ACEITE = {}, HALLAZGOS = [], OXID_INFO = {};
+/* ACEITE, valores de OXID y HALLAZGOS se cargan desde el Google Sheets (o la copia embebida) en prep() */
+let ACEITE = {}, HALLAZGOS = [], OXID_INFO = {};
 
 /* Análisis de aceite (YPF AUCTOR). Límites Min/Max por lubricante. */
 const ACEITE_PARAMS = [
@@ -454,6 +460,7 @@ const ICON = {
   bad: '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.2 4.2l3.6 3.6M7.8 4.2l-3.6 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
   na: ''
 };
+const ICO_AMP = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1.5h3v3M4.5 10.5h-3v-3M10.5 1.5L7 5M1.5 10.5L5 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const UMBRAL = 60; // % del valor de alarma para pasar a Atención
 const ESTXT = { ok: "Normal", warn: "Atención", bad: "Alarma", na: "Sin datos" };
 const pill = (e, txt) => `<span class="pill ${e}">${ICON[e]}${txt || ESTXT[e]}</span>`;
@@ -470,7 +477,11 @@ function showTip(host, x, y, html){
   if (tr.right > innerWidth - 4) tip.style.left = (left - (tr.right - innerWidth + 4)) + "px";
   if (tr.top < 4) tip.style.top = (top + tr.height + 24) + "px";
 }
-const hideTip = () => { tip.hidden = true; };
+const hideTip = () => { tip.hidden = true; tip.classList.remove("txt"); };
+/* texto emergente en los estados Atención / Alarma del resumen (mouse, teclado y toque) */
+const verMot = e => { const m = e.target.closest && e.target.closest(".mot"); if (!m) return; tip.classList.add("txt"); showTip(m, m.offsetWidth / 2, 2, esc(m.dataset.m)); };
+["mouseover", "focusin", "click"].forEach(ev => document.addEventListener(ev, verMot));
+["mouseout", "focusout"].forEach(ev => document.addEventListener(ev, e => { if (e.target.closest && e.target.closest(".mot")) hideTip(); }));
 document.body.style.position = "relative"; tip.style.position = "absolute";
 
 function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
@@ -481,6 +492,17 @@ function niceTicks(lo, hi, n){
   return out;
 }
 
+/* eje de fechas para una ventana: meses o días según el largo */
+function ejeFechas(svg, X, dom, W, H, m){
+  const n = Math.round((dom[1] - dom[0]) / 864e5) + 1, max = Math.max(2, Math.floor((W - m.l - m.r) / 64)), ts = [];
+  if (n > 75){ const ms = []; for (let d = new Date(dom[0].getFullYear(), dom[0].getMonth() + (dom[0].getDate() > 1 ? 1 : 0), 1); d <= dom[1]; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) ms.push(d);
+    const e = Math.ceil(ms.length / max); ms.forEach((d, i) => { if (i % e === 0) ts.push([d, MESES[d.getMonth()] + (i === 0 || d.getMonth() === 0 ? "-" + String(d.getFullYear()).slice(2) : "")]); }); }
+  else { const st = [1, 2, 3, 7, 14, 21, 28].find(k => n / k <= max) || 28; for (let i = 0; i < n; i += st){ const d = sumaD(dom[0], i); ts.push([d, String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0")]); } }
+  ts.forEach(([d, l]) => { const x = X(+d); el("line", {x1: x, x2: x, y1: m.t, y2: H - m.b, stroke: "var(--grid)"}, svg);
+    const t = el("text", {x: Math.min(Math.max(x, m.l + 14), W - 18), y: H - 6, "text-anchor": "middle"}, svg); t.textContent = l; });
+}
+const sumaD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+
 /* ---------- gráfico de líneas temporal ---------- */
 function lineChart(host, o){
   host.innerHTML = "";
@@ -490,9 +512,12 @@ function lineChart(host, o){
     const ts = [...new Set(o.series.flatMap(s => s.pts.map(p => p[0].getTime())))].sort((a, b) => a - b);
     o = Object.assign({}, o, {seqT: ts, series: o.series.map(s => Object.assign({}, s, {pts: s.pts.map(p => [new Date(ts.indexOf(p[0].getTime())), p[1], p[2], p[0]])}))});
   }
+  if (o.dom) o = Object.assign({}, o, {series: o.series.map(s => Object.assign({}, s, {pts: s.pts.filter(p => p[0] >= o.dom[0] && p[0] <= o.dom[1])}))});
+  if (o.dom && !o.series.some(s => s.pts.length)){ host.innerHTML = `<div class="sinreg" style="height:${H}px">Sin registros en operación en el período elegido</div>`; return; }
   const xs = o.series.flatMap(s => s.pts.map(p => p[0].getTime()));
   let x0 = Math.min(...xs), x1 = Math.max(...xs); if (x0 === x1){ x0 -= 864e5*15; x1 += 864e5*15; }
   const pad = (x1 - x0) * 0.04; x0 -= pad; x1 += pad;
+  if (o.dom){ x0 = +o.dom[0] - 432e5; x1 = +o.dom[1] + 432e5; }
   const ys = o.series.flatMap(s => s.pts.flatMap(p => p[4] != null ? [p[1], p[4], p[5]] : [p[1]])).concat(o.band || [], (o.refs || []).filter(r => r.inScale).map(r => r.v));
   let y0 = o.yMin != null ? o.yMin : Math.min(...ys), y1 = o.yMax != null ? o.yMax : Math.max(...ys);
   if (y1 - y0 < 1e-9){ y1 += 1; y0 -= 1; }
@@ -512,7 +537,8 @@ function lineChart(host, o){
     let lastX = -1e9; const ord = [...show].sort((a, b) => a - b); ord.forEach(i => { if (X(i) - lastX < 70 || (i !== n - 1 && X(n - 1) - X(i) < 80)) return; lastX = X(i); const t = el("text", {x: X(i), y: H - 6, "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle"}, svg); t.textContent = fD(new Date(o.seqT[i])); });
   }
   const d0 = new Date(x0), d1 = new Date(x1); const months = o.seqT ? [] : [];
-  if (!o.seqT)
+  if (o.dom) ejeFechas(svg, X, o.dom, W, H, m);
+  if (!o.seqT && !o.dom)
   for (let d = new Date(d0.getFullYear(), d0.getMonth() + 1, 1); d <= d1; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) months.push(d);
   const every = Math.max(1, Math.ceil(months.length / Math.max(2, Math.floor((W - m.l) / 62))));
   let lastY = null;
@@ -546,10 +572,12 @@ function lineChart(host, o){
 /* ===== CONFIGURACIÓN DE FUENTE =====
    appsScriptUrl: URL /exec del Apps Script del Google Sheets (ver Code.gs).
    Si está vacía o falla, se usa la copia embebida (embebido.js). */
-const FUENTE = { appsScriptUrl: "https://script.google.com/macros/s/AKfycbyVz_8M1v2IAiw23M5WKz0SlfUboHt4EOm5_evVx2opCB6wCBaw4m0v_Im65zVBmori/exec" };
+const FUENTE = { appsScriptUrl: "https://script.google.com/macros/s/AKfycbyVz_8M1v2IAiw23M5WKz0SlfUboHt4EOm5_evVx2opCB6wCBaw4m0v_Im65zVBmori/exec",
+  /* Apps Script del tablero de Confiabilidad y Disponibilidad (repo Confydisp), pestaña EVENTOS */
+  confUrl: "https://script.google.com/macros/s/AKfycbxn_Y_peb_EiGzUGno13CIPV7pxVaTwE4cfCD74XJTr4gtp8e642wNs3D8MgeKgj7M/exec" };
 async function cargar(){
   if (FUENTE.appsScriptUrl){ try { const r = await fetch(FUENTE.appsScriptUrl, {cache: "no-store"}); const j = await r.json();
-    if (j.VIBRACIONES && j.ACEITE) return {raw: j, src: "Google Sheets · actualizado " + new Date(j.generado || Date.now()).toLocaleString("es-AR")}; } catch (e) { console.warn("Apps Script no disponible", e); } }
+    if (j.ACEITE) return {raw: j, src: "Google Sheets · actualizado " + new Date(j.generado || Date.now()).toLocaleString("es-AR")}; } catch (e) { console.warn("Apps Script no disponible", e); } }
   return {raw: EMBEBIDO, src: "copia embebida del " + FECHA_EMB};
 }
 const num = v => v === "" || v == null ? null : (typeof v === "number" ? v : (isNaN(+String(v).replace(",", ".")) ? null : +String(v).replace(",", ".")));
@@ -559,9 +587,6 @@ function tabla(raw, name){ const t = raw[name] || [], h = (t[0] || []).map(x => 
 function prep(raw){
   // límites de vibraciones (mismos para ambas plantas)
   tabla(raw, "LIMITES_VIB").forEach(r => { const pt = VIB_PUNTOS.find(q => q.k === String(r["Clave"]).trim()); if (pt){ pt.alarma = num(r["Alarma (µm)"]) ?? pt.alarma; pt.paro = num(r["Paro (µm)"]) ?? pt.paro; } });
-  const vib = tabla(raw, "VIBRACIONES");
-  VIB = {}; ["TTY","SQL"].forEach(p => { VIB[p] = {limites: "planilla", filas: vib.filter(r => String(r["Planta"]).trim() === p && fecha(r["Fecha"]))
-    .map(r => [fecha(r["Fecha"]), num(r["RPM GG"]), num(r["RPM TP"])].concat(COL_VIB.map(c => num(r[c])))).sort((x, y) => x[0] < y[0] ? -1 : 1)}; });
   // aceite
   const lim = {}; tabla(raw, "LIMITES_ACEITE").forEach(r => { const lub = String(r["Lubricante"]).trim(); (lim[lub] = lim[lub] || {})[String(r["Parámetro"]).trim()] = [num(r["Mín"]), num(r["Máx"])]; });
   const ace = tabla(raw, "ACEITE"); ACEITE = {};
@@ -593,13 +618,38 @@ function serie(p, tag){ const S = SD(p);
   return S.dias.map((d, i) => v.a[i] == null ? null : [D(d), v.a[i], null, null, v.n[i], v.x[i]]).filter(Boolean); }
 function statOf(p, tag){ const S = SD(p); if (tag === "hop"){ const op = S.hop.filter((h, i) => S.hreg[i] > 0); return [op.reduce((a, b) => a + b, 0) / op.length, Math.min(...op), Math.max(...op)]; } return S.st[tag] || [null, null, null]; }
 const t5Anom = p => Object.entries(SD(p).t5anom).filter(([k, v]) => v.n >= 24);
-function estSys(s, p){ if (s.id === "t5") return t5Anom(p).length ? "warn" : "ok"; return s.est[p]; }
+/* termocupla vigente: con lecturas anormales en los últimos 30 días del período; las anteriores se informan como normalizadas */
+const t5Vig = p => t5Anom(p).filter(([k, v]) => D(SD(p).hasta.split(" ")[0]) - D(v.hasta) <= 30 * 864e5);
+/* hallazgos abiertos de un tema: "Condición operativa · T5" corresponde al sistema cuyo nombre contiene "T5" */
+const halSys = (s, p) => halAbiertos(p, "Condición operativa").filter(h => { const k = (h.tema.split("·")[1] || "").trim().toLowerCase(); return k && s.c.toLowerCase().includes(k); });
+function estSys(s, p){ if (halSys(s, p).length) return "warn"; if (s.id === "t5") return t5Vig(p).length ? "warn" : "ok"; return s.est[p]; }
+/* motivo de cada Atención / Alarma: texto emergente del resumen */
+/* novedades de TC cargadas en Confiabilidad y Disponibilidad (pestaña EVENTOS) */
+let NOVEDADES = [];
+function prepNov(rows){ const h = (rows[0] || []).map(x => String(x).trim());
+  NOVEDADES = rows.slice(1).map(r => Object.fromEntries(h.map((k, i) => [k, r[i]])))
+    .filter(r => +r["Año"] === +String(periodo).slice(0, 4) && String(r["Equipo"]).trim().toUpperCase() === "TC" && r["Descripcion"])
+    .map(r => ({m: +r["Mes"], p: String(r["Planta"]).trim().toUpperCase(), tipo: String(r["Tipo"] || "").trim(), d: String(r["Descripcion"]).trim(), ref: String(r["Aviso_OM"] || "").trim()}))
+    .sort((a, b) => a.m - b.m); }
+async function cargarNov(){ try { const j = await (await fetch(FUENTE.confUrl, {cache: "no-store"})).json(); if (j.EVENTOS && j.EVENTOS.length > 1) return [j.EVENTOS, "Google Sheets"]; } catch (e) { console.warn("Confiabilidad no disponible", e); }
+  return [EVENTOS_CONF, "copia embebida del " + FECHA_EMB]; }
+function novHtml(p){ const n = NOVEDADES.filter(x => x.p === p); if (!n.length) return "";
+  return `<b style="margin-top:8px">Novedades cargadas en Confiabilidad</b><ul class="nov">${n.map(x => `<li>${MESES[x.m - 1]} · ${esc(x.tipo)}: ${esc(x.d)}${x.ref && x.ref !== "N/A" ? ` (${esc(x.ref)})` : ""}</li>`).join("")}</ul>`; }
+function motivoSys(s, p){ const hs = halSys(s, p); return hs.length ? hs.map(h => `${h.d} Acción: ${h.acc}`).join(" ") : hzText(s, p); }
+function motivoAce(p){ const A = ACEITE[p], u = A.muestras[A.muestras.length - 1];
+  return `Muestra del ${fD(D(u[0]))}: ` + ACEITE_ORDEN.map((k, i) => { const q = ACEITE_PARAMS.find(x => x.k === k), v = u[2][i];
+    if (k === "visc") return v < A.visc[0] || v > A.visc[1] ? `${q.n} ${fmt(v)} ${q.u} (rango ${A.visc.join("–")})` : null;
+    return v / A.lim[k][1] * 100 >= UMBRAL ? `${q.n} ${fmt(v)} ${q.u} (límite ${fmt(A.lim[k][1])})` : null; }).filter(Boolean).join("; ") + "."; }
+function motivoOx(p){ return OXID.filter(o => o[p] != null && (o.tipo === "min" ? o[p] < o.lim : o[p] > o.lim)).map(o => `${o.n}: ${fmt(o[p])} ${o.u} (${o.ref})`).join("; ") + "."; }
+const conMotivo = (html, e, txt) => e === "warn" || e === "bad" ? `<span class="mot" tabindex="0" aria-label="${esc(ESTXT[e] + ". " + txt)}" data-m="${esc(txt)}">${html}</span>` : html;
 
 /* ---------- semáforos ---------- */
-function vibEstado(p){ const f = VIB[p].filas, last = f[f.length - 1]; let mx = 0;
-  VIB_PUNTOS.forEach((pt, i) => vibCols(i).forEach(c => { mx = Math.max(mx, Math.abs(last[c]) / pt.alarma * 100); }));
-  return {pct: mx, e: mx >= 100 ? "bad" : mx >= UMBRAL ? "warn" : "ok", fecha: D(last[0])}; }
-function vibCols(i){ let c = 3; for (let j = 0; j < i; j++) c += VIB_PUNTOS[j].ax.length; return VIB_PUNTOS[i].ax.map((_, k) => c + k); }
+/* vibración radial SCADA (máximo del período en operación) contra la alarma de cada punto */
+const VIB_TAGS = {c1: ["AN_Eng_Brg_1X_Vib", "AN_Eng_Brg_1Y_Vib"], c2: ["AN_Eng_Brg_2X_Vib", "AN_Eng_Brg_2Y_Vib"], c3: ["AN_Eng_Brg_3X_Vib", "AN_Eng_Brg_3Y_Vib"],
+  c4: ["AN_Eng_Brg_4X_Vib", "AN_Eng_Brg_4Y_Vib"], c5: ["AN_Eng_Brg_5X_Vib", "AN_Eng_Brg_5Y_Vib"], sc: ["AN_HPC_Suc_X_Vib", "AN_HPC_Suc_Y_Vib"], dc: ["AN_HPC_Dis_X_Vib", "AN_HPC_Dis_Y_Vib"]};
+function vibScada(p){ let r = {pct: 0};
+  VIB_PUNTOS.forEach(pt => (VIB_TAGS[pt.k] || []).forEach((t, i) => { const v = statOf(p, t)[2], pct = v == null ? 0 : v / pt.alarma * 100; if (pct > r.pct) r = {pct, v, pt, ax: i ? "Y" : "X"}; }));
+  return r; }
 function aceEstado(p){ const A = ACEITE[p], last = A.muestras[A.muestras.length - 1][2]; let e = "ok", mx = 0;
   ACEITE_ORDEN.forEach((k, i) => { const pr = ACEITE_PARAMS.find(q => q.k === k), v = last[i];
     if (k === "visc"){ if (v < A.visc[0] || v > A.visc[1]) e = "bad"; return; }
@@ -611,113 +661,173 @@ const halAbiertos = (p, tema) => HALLAZGOS.filter(h => (h.p === p || h.p === "Am
 /* ---------- Resumen ---------- */
 function renderResumen(){
   $("#legSem").innerHTML = pill("ok") + pill("warn") + pill("bad");
-  $("#resCards").innerHTML = ["TTY", "SQL"].map(p => { const P = PLANTAS[p], S = SD(p), v = vibEstado(p), A = ACEITE[p], la = A.muestras[A.muestras.length - 1];
-    const nWarn = SCADA.filter(s => estSys(s, p) !== "ok").length + (v.e !== "ok") + (aceEstado(p) !== "ok");
-    return `<div class="panel cardp"><div class="top2"><div><h3><i class="mark" style="background:${PC[p]}"></i>PC ${P.nombre}</h3><div class="eqt">${P.eq}</div></div>${nWarn ? pill("warn", nWarn + " tema" + (nWarn > 1 ? "s" : "") + " en atención") : pill("ok", "Todo normal")}</div>
+  $("#resCards").innerHTML = ["TTY", "SQL"].map(p => { const P = PLANTAS[p], S = SD(p), v = vibScada(p), A = ACEITE[p], la = A.muestras[A.muestras.length - 1];
+    const nWarn = SCADA.filter(s => estSys(s, p) !== "ok").length + (aceEstado(p) !== "ok");
+    return `<div class="panel cardp"><div class="top2"><div><h3><i class="mark" style="background:${PC[p]}"></i>PC ${P.nombre}</h3><div class="eqt">${P.eq}</div></div>${nWarn ? conMotivo(pill("warn", nWarn + " tema" + (nWarn > 1 ? "s" : "") + " en atención"), "warn", SCADA.filter(s => estSys(s, p) !== "ok").map(s => s.t).concat(aceEstado(p) !== "ok" ? ["Análisis de aceite"] : []).join(" / ")) : pill("ok", "Todo normal")}</div>
     <div class="kv">
       <div class="kpi"><span>Tiempo en operación</span><b>${fmtN(S.operacion, 1)} %</b><em>${fDT(S.desde.split(" ")[0])} → ${fDT(S.hasta.split(" ")[0])}</em></div>
       <div class="kpi"><span>Paradas &gt; 12 h</span><b>${S.paradas.length}</b><em>${S.registros.toLocaleString("es-AR")} registros horarios</em></div>
-      <div class="kpi"><span>Vibraciones · máx. % alarma</span><b>${fmtN(v.pct, 0)} %</b><em>relevamiento ${fD(v.fecha)}</em></div>
+      <div class="kpi"><span>Vibración máx. · % alarma</span><b>${fmtN(v.pct, 0)} %</b><em>${v.pt.n} ${v.ax} · ${fmt(v.v)} de ${fmt(v.pt.alarma)} µm</em></div>
       <div class="kpi"><span>Aceite · última muestra</span><b>${fD(D(la[0]))}</b><em>${la[1].toLocaleString("es-AR")} h · ${A.lub}</em></div>
     </div></div>`; }).join("");
   const filas = [];
   filas.push(`<tr class="g"><td colspan="3">Condición operativa · SCADA · ${PERIODOS[periodo]}</td></tr>`);
-  SCADA.forEach(s => filas.push(`<tr><td><a href="#sys-${s.id}">${esc(s.t)}</a></td>${["TTY","SQL"].map(p => `<td class="c">${pill(estSys(s, p))}</td>`).join("")}</tr>`));
-  filas.push(`<tr class="g"><td colspan="3">Relevamiento de vibraciones</td></tr>`);
-  filas.push(`<tr><td><a href="#s-vib">Máximo del último relevamiento vs alarma</a></td>${["TTY","SQL"].map(p => { const v = vibEstado(p); return `<td class="c">${pill(v.e, ESTXT[v.e] + " · " + fmtN(v.pct, 0) + " %")}</td>`; }).join("")}</tr>`);
+  SCADA.forEach(s => filas.push(`<tr><td><a href="#sys-${s.id}">${esc(s.t)}</a></td>${["TTY","SQL"].map(p => `<td class="c">${conMotivo(pill(estSys(s, p)), estSys(s, p), motivoSys(s, p))}</td>`).join("")}</tr>`));
   filas.push(`<tr class="g"><td colspan="3">Análisis de aceite</td></tr>`);
-  filas.push(`<tr><td><a href="#s-ace">Última muestra vs valores de alarma</a></td>${["TTY","SQL"].map(p => { const e = aceEstado(p), n = halAbiertos(p, "Aceite").length; return `<td class="c">${pill(e)}</td>`; }).join("")}</tr>`);
-  filas.push(`<tr><td><a href="#s-ace">Oxidación (RPVOT · RULER · MPC)</a></td>${["TTY","SQL"].map(p => `<td class="c">${pill(oxEstado(p))}</td>`).join("")}</tr>`);
+  filas.push(`<tr><td><a href="#s-ace">Última muestra vs valores de alarma</a></td>${["TTY","SQL"].map(p => { const e = aceEstado(p), n = halAbiertos(p, "Aceite").length; return `<td class="c">${conMotivo(pill(e), e, motivoAce(p))}</td>`; }).join("")}</tr>`);
+  filas.push(`<tr><td><a href="#s-ace">Oxidación (RPVOT · RULER · MPC)</a></td>${["TTY","SQL"].map(p => `<td class="c">${conMotivo(pill(oxEstado(p)), oxEstado(p), motivoOx(p))}</td>`).join("")}</tr>`);
   $("#semTab").innerHTML = `<thead><tr><th>Tema</th><th style="text-align:center"><i class="mark" style="background:var(--s1)"></i>Tratayén</th><th style="text-align:center"><i class="mark" style="background:var(--s2)"></i>Salliqueló</th></tr></thead><tbody>${filas.join("")}</tbody>`;
 }
 
 /* ---------- Condición operativa ---------- */
-function stLine(p, tag){ const [av, mn, mx] = statOf(p, tag); return `<span><i class="mark" style="background:${PC[p]}"></i>${p} <b>${fmt(av)}</b> (${mn == null ? "—" : fmt(mn)}–${fmt(mx)})</span>`; }
+/* estadística de la ventana visible: promedio ponderado por horas en operación, mín y máx */
+function statWin(p, tag, dom){ const S = SD(p); let n = 0, a = 0, mn = null, mx = null;
+  S.dias.forEach((d, i) => { const t = D(d); if (t < dom[0] || t > dom[1]) return;
+    if (tag === "hop"){ if (!S.hreg[i]) return; n++; a += S.hop[i]; mn = mn == null ? S.hop[i] : Math.min(mn, S.hop[i]); mx = mx == null ? S.hop[i] : Math.max(mx, S.hop[i]); return; }
+    const v = S.v[tag]; if (!v || v.a[i] == null) return; n += S.hop[i]; a += v.a[i] * S.hop[i];
+    mn = mn == null ? v.n[i] : Math.min(mn, v.n[i]); mx = mx == null ? v.x[i] : Math.max(mx, v.x[i]); });
+  return n ? [a / n, mn, mx] : [null, null, null]; }
+const esTodo = w => +w[0] === +DOM()[0] && +w[1] === +DOM()[1];
+function stLine(p, tag, w){ const [av, mn, mx] = esTodo(w) ? statOf(p, tag) : statWin(p, tag, w); return `<span><i class="mark" style="background:${PC[p]}"></i>${PLANTAS[p].nombre} <b>${fmt(av)}</b>${av == null ? "" : ` (${fmt(mn)} a ${fmt(mx)})`}</span>`; }
+
+/* ---------- ventana de fechas (compartida por el tablero y el visor) ---------- */
+const DOM = () => { const ps = ["TTY", "SQL"].map(SD); return [D(ps.map(s => s.dias[0]).sort()[0]), D(ps.map(s => s.dias[s.dias.length - 1]).sort().pop())]; };
+const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const nDias = w => Math.round((w[1] - w[0]) / 864e5) + 1;
+function ajusta(w){ const T = DOM(), tot = nDias(T); let n = Math.max(3, Math.min(tot, nDias(w))), a = w[0]; if (a < T[0]) a = T[0]; if (sumaD(a, n - 1) > T[1]) a = sumaD(T[1], 1 - n); return [a, sumaD(a, n - 1)]; }
+function barraFechas(host, get, set){
+  const w = get(), T = DOM(), n = nDias(w), todo = esTodo(w);
+  host.innerHTML = `<div class="seg" role="group" aria-label="Largo del período">${[["Todo", 0], ["90 días", 90], ["30 días", 30], ["7 días", 7]].map(([l, k]) => `<button data-k="${k}" aria-pressed="${k ? !todo && n === k : todo}">${l}</button>`).join("")}</div>
+    <div class="mov"><button class="btn" data-m="-1" ${w[0] <= T[0] ? "disabled" : ""} aria-label="Período anterior">◀</button>
+    <label>Desde <input type="date" value="${iso(w[0])}" min="${iso(T[0])}" max="${iso(T[1])}" data-f="0"></label><label>Hasta <input type="date" value="${iso(w[1])}" min="${iso(T[0])}" max="${iso(T[1])}" data-f="1"></label>
+    <button class="btn" data-m="1" ${w[1] >= T[1] ? "disabled" : ""} aria-label="Período siguiente">▶</button></div>`;
+  const foco = q => { const b = host.querySelector(q); if (b && !b.disabled) b.focus({preventScroll: true}); };
+  host.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const k = +b.dataset.k; set(k ? ajusta([sumaD(w[1], 1 - k), w[1]]) : T); foco(`[data-k="${k}"]`); });
+  host.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { const q = Math.max(1, Math.round(n * .5)) * +b.dataset.m; set(ajusta([sumaD(w[0], q), sumaD(w[1], q)])); foco(`[data-m="${b.dataset.m}"]`); });
+  host.querySelectorAll("[data-f]").forEach(x => x.onchange = () => { if (!x.value) return; const d = D(x.value), k = +x.dataset.f; let v = k ? [w[0], d] : [d, w[1]]; if (v[0] > v[1]) v = k ? [sumaD(d, 1 - n), d] : [d, sumaD(d, n - 1)]; set(ajusta(v)); });
+}
+let win = null;
+function setWin(w){ win = w; barraFechas($("#opBar"), () => win, setWin); drawSCADA(); }
 function renderSCADA(){
-  $("#opSub").textContent = `Histórico HistoryView, ${PERIODOS[periodo]}. Registros horarios filtrados a operación (Ngp > 5 %) y agregados por día. Un bloque por sistema, igual que el informe.`;
+  if (!win) win = DOM();
+  $("#opSub").textContent = `Histórico HistoryView, ${PERIODOS[periodo]}. Registros horarios filtrados a operación (Ngp > 5 %) y agregados por día. Un clic en un gráfico lo abre a pantalla completa para analizar la variable.`;
   $("#sysNav").innerHTML = SCADA.map(s => { const w = ["TTY","SQL"].some(p => estSys(s, p) !== "ok");
     return `<a href="#sys-${s.id}">${w ? `<i style="background:var(--st-warn)"></i>` : ""}${esc(s.c)}</a>`; }).join("");
   $("#sysWrap").innerHTML = SCADA.map(s => `<div class="panel sys" id="sys-${s.id}">
     <div class="ph"><h3>${esc(s.t)}</h3><div style="display:flex;gap:6px;flex-wrap:wrap">${["TTY","SQL"].map(p => pill(estSys(s, p), p + " · " + ESTXT[estSys(s, p)])).join("")}</div></div>
     <p class="desc">${esc(s.d)}</p>
-    <div class="sm2">${s.vars.map((v, i) => `<div class="vc"><div class="vh"><b>${esc(v.n)}</b><span class="un">${v.u}</span></div><div class="vs">${stLine("TTY", v.tag)}${stLine("SQL", v.tag)}</div><div class="chart" data-s="${s.id}" data-v="${i}"></div><div class="vt">${v.tag === "hop" ? "calc. sobre Ngp" : v.tag === "div" ? "calc. máx − mín TC1…TC17" : esc(v.tag)}</div></div>`).join("")}</div>
+    ${s.grupos.map(g => `<h4 class="gt">${esc(g.t)}</h4><div class="lin${g.v.length === 1 ? " una" : ""}">${g.v.map(v => `<div class="vc"><div class="vh"><b>${esc(v.n)}</b><span class="un">${v.u}</span><button class="amp" data-tag="${v.tag}" aria-label="Ampliar ${esc(v.n)}">${ICO_AMP}Ampliar</button></div><div class="vs" data-st="${v.tag}"></div><div class="chart clic" data-tag="${v.tag}"></div><div class="vt">${v.tag === "hop" ? "calc. sobre Ngp" : v.tag === "div" ? "calc. máx − mín TC1…TC17" : esc(v.tag)}</div></div>`).join("")}</div>`).join("")}
     ${s.id === "t5" ? `<div class="hm"><div class="ph" style="margin-top:14px"><h3 style="font-size:15px">Desvío diario de cada termocupla respecto de la mediana del resto</h3><div class="legend" id="hmLeg"></div></div>${["TTY","SQL"].map(p => `<div class="lbl" style="margin-top:8px"><i class="mark" style="background:${PC[p]}"></i>${PLANTAS[p].nombre}</div><div class="chart hmc" data-p="${p}"></div>`).join("")}</div>` : ""}
-    <div class="hz">${["TTY","SQL"].map(p => `<div class="${estSys(s, p)}"><b><i class="mark" style="background:${PC[p]}"></i>Hallazgos · ${PLANTAS[p].nombre}</b>${esc(hzText(s, p))}</div>`).join("")}</div>
+    <div class="hz">${["TTY","SQL"].map(p => `<div class="${estSys(s, p)}"><b><i class="mark" style="background:${PC[p]}"></i>Hallazgos · ${PLANTAS[p].nombre}</b>${esc(hzText(s, p))}${s.id === "gen" ? novHtml(p) : ""}</div>`).join("")}</div>
   </div>`).join("");
+  $("#sysWrap").querySelectorAll(".amp,.chart.clic").forEach(b => b.addEventListener("click", () => abrirVisor(b.dataset.tag, b)));
+  barraFechas($("#opBar"), () => win, setWin);
   drawSCADA();
 }
 function hzText(s, p){
   if (s.id === "gen"){ const S = SD(p), par = S.paradas;
     return `Operó el ${fmtN(S.operacion, 1)} % del período. ` + (par.length ? `${par.length} parada${par.length > 1 ? "s" : ""} > 12 h: ` + par.map(x => `${fDT(x[0])} → ${fDT(x[1])} (${fmtN(x[2], 1)} d)`).join("; ") + "." : "Sin paradas > 12 h.") + (s.hz[p] ? " " + s.hz[p] : ""); }
   if (s.id === "t5"){ const an = t5Anom(p);
-    return an.length ? an.map(([k, v]) => `Termocupla ${k.replace("AN_T5_", "")} con lectura anormalmente baja (prom. ${fmtN(v.prom, 1)} °C vs ${fmtN(v.med, 1)} °C de mediana del resto) en ${v.n} registros, ${fD(D(v.desde))}–${fD(D(v.hasta))}. Compatible con lazo abierto o sonda F/S: verificar lazo de medición.`).join(" ")
+    return an.length ? an.map(([k, v]) => `Termocupla ${k.replace("AN_T5_", "")} con lectura anormalmente baja (prom. ${fmtN(v.prom, 1)} °C vs ${fmtN(v.med, 1)} °C de mediana del resto) en ${v.n} registros, ${fD(D(v.desde))}–${fD(D(v.hasta))}. ${t5Vig(p).some(q => q[0] === k) ? "Compatible con lazo abierto o sonda F/S: verificar lazo de medición." : "Desde entonces la lectura es normal."}`).join(" ")
       : `Divergencia promedio ${fmtN(statOf(p, "div")[0], 1)} °C. Sin termocuplas fuera de servicio.` + (s.hz[p] ? " " + s.hz[p] : ""); }
   return s.hz[p];
 }
+const VARS = () => SCADA.flatMap(s => s.vars.map(v => Object.assign({s}, v)));
+/* alarma de vibración de la variable, si tiene */
+function alarmaDe(tag){ const k = Object.keys(VIB_TAGS).find(q => VIB_TAGS[q].includes(tag)); return k ? VIB_PUNTOS.find(p => p.k === k) : null; }
+function grafVar(h, tag, w, alto, o = {}){ const v = VARS().find(q => q.tag === tag);
+  lineChart(h, Object.assign({h: alto, dom: w, unit: v.u, gapDays: 1.5, aria: v.n, zero: tag === "hop", yMax: tag === "hop" ? 24 : null,
+    series: (o.plantas || ["TTY", "SQL"]).map(p => ({name: PLANTAS[p].nombre, color: PC[p], band: tag !== "hop", pts: serie(p, tag)}))}, o.extra || {})); }
 function drawSCADA(){
-  document.querySelectorAll("#sysWrap .chart[data-s]").forEach(h => { const s = SCADA.find(q => q.id === h.dataset.s), v = s.vars[+h.dataset.v];
-    lineChart(h, {h: 140, unit: v.u, gapDays: 1.5, aria: v.n, zero: v.tag === "hop", yMax: v.tag === "hop" ? 24 : null,
-      series: ["TTY","SQL"].map(p => ({name: PLANTAS[p].nombre, color: PC[p], band: v.tag !== "hop", pts: serie(p, v.tag)}))}); });
+  document.querySelectorAll("#sysWrap .chart.clic").forEach(h => grafVar(h, h.dataset.tag, win, h.closest(".una") ? 260 : 230));
+  document.querySelectorAll("#sysWrap .vs[data-st]").forEach(h => { h.innerHTML = ["TTY", "SQL"].map(p => stLine(p, h.dataset.st, win)).join(""); });
   document.querySelectorAll(".hmc").forEach(h => heatT5(h, h.dataset.p));
   const lg = $("#hmLeg"); if (lg) lg.innerHTML = `<span><span class="bx" style="background:${divColor(-100)}"></span>−100 °C o menos</span><span><span class="bx" style="background:${divColor(0)}"></span>0</span><span><span class="bx" style="background:${divColor(100)}"></span>+100 °C o más</span><span><span class="bx" style="background:transparent;box-shadow:inset 0 0 0 1px var(--line)"></span>sin operación</span>`;
 }
 function divColor(v){ const t = Math.max(-1, Math.min(1, v / 100)), pc = Math.round(Math.abs(t) * 85);
   return t < 0 ? `color-mix(in oklab, #2a78d6 ${pc}%, var(--hm-mid))` : `color-mix(in oklab, #d64545 ${pc}%, var(--hm-mid))`; }
 function heatT5(host, p){
-  host.innerHTML = ""; const S = SD(p), n = S.dias.length, W = Math.max(host.clientWidth, 300), lw = 42, rh = 9, H = 17 * rh + 22;
-  const cw = (W - lw) / n, svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Desvío de termocuplas " + PLANTAS[p].nombre}, host);
-  for (let k = 0; k < 17; k++){ const tag = "AN_T5_TC" + (k + 1), dv = S.t5dev[tag];
-    if (k % 2 === 0 || k === 16){ const t = el("text", {x: lw - 6, y: k * rh + rh - 1, "text-anchor": "end", style: "font-size:9px"}, svg); t.textContent = "TC" + (k + 1); }
-    dv.forEach((v, i) => { if (v == null) return; el("rect", {x: lw + i * cw, y: k * rh, width: Math.max(cw - .3, .6), height: rh - 1, fill: divColor(v)}, svg); }); }
-  let lastM = -1; S.dias.forEach((d, i) => { const dt = D(d); if (dt.getDate() === 1 || i === 0){ if (i - lastM < 12 && i) return; lastM = i; const t = el("text", {x: lw + i * cw, y: H - 4}, svg); t.textContent = MESES[dt.getMonth()] + (dt.getMonth() === 0 || i === 0 ? "-" + String(dt.getFullYear()).slice(2) : ""); } });
-  const hit = el("rect", {x: lw, y: 0, width: W - lw, height: 17 * rh, fill: "transparent"}, svg);
+  host.innerHTML = ""; const S = SD(p), n = nDias(win), W = Math.max(host.clientWidth, 300), m = {l: 42, r: 10, t: 0, b: 20}, rh = 13, H = 17 * rh + m.b;
+  const cw = (W - m.l - m.r) / n, idx = Object.fromEntries(S.dias.map((d, i) => [d, i])), svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Desvío de termocuplas " + PLANTAS[p].nombre}, host);
+  const dia = i => iso(sumaD(win[0], i));
+  if (!S.dias.some((d, i) => S.hop[i] && D(d) >= win[0] && D(d) <= win[1])){ host.innerHTML = `<div class="sinreg" style="height:64px">Sin registros en operación en el período elegido</div>`; return; }
+  ejeFechas(svg, t => m.l + ((t - win[0]) / 864e5 + .5) * cw, win, W, H, m);
+  for (let k = 0; k < 17; k++){ const dv = S.t5dev["AN_T5_TC" + (k + 1)];
+    const t = el("text", {x: m.l - 6, y: k * rh + rh - 3, "text-anchor": "end", style: "font-size:10px"}, svg); t.textContent = "TC" + (k + 1);
+    for (let i = 0; i < n; i++){ const v = dv[idx[dia(i)]]; if (v == null) continue; el("rect", {x: m.l + i * cw, y: k * rh, width: Math.max(cw - .3, .6), height: rh - 1, fill: divColor(v)}, svg); } }
+  const hit = el("rect", {x: m.l, y: 0, width: W - m.l - m.r, height: 17 * rh, fill: "transparent"}, svg);
   hit.addEventListener("mousemove", ev => { const r = svg.getBoundingClientRect(), mx = (ev.clientX - r.left) * W / r.width, my = (ev.clientY - r.top) * H / r.height;
-    const i = Math.floor((mx - lw) / cw), k = Math.floor(my / rh); if (i < 0 || i >= n || k < 0 || k > 16) return hideTip();
-    const v = S.t5dev["AN_T5_TC" + (k + 1)][i];
-    showTip(host, (lw + i * cw) * r.width / W, k * rh * r.height / H, `<div>${fD(D(S.dias[i]))} · TC${k + 1}</div><div>${v == null ? "Sin operación" : `Desvío <b>${v > 0 ? "+" : ""}${fmt(v)}</b> °C vs mediana del resto`}</div>`); });
+    const i = Math.floor((mx - m.l) / cw), k = Math.floor(my / rh); if (i < 0 || i >= n || k < 0 || k > 16) return hideTip();
+    const v = S.t5dev["AN_T5_TC" + (k + 1)][idx[dia(i)]];
+    showTip(host, (m.l + i * cw) * r.width / W, k * rh * r.height / H, `<div>${fD(D(dia(i)))} · TC${k + 1}</div><div>${v == null ? "Sin operación o sin registro" : `Desvío <b>${v > 0 ? "+" : ""}${fmt(v)}</b> °C vs mediana del resto`}</div>`); });
   hit.addEventListener("mouseleave", hideTip);
 }
 
-/* ---------- Vibraciones ---------- */
-let vibP = "TTY";
-function renderVib(){
-  const F = VIB[vibP].filas, last = F[F.length - 1], ve = vibEstado(vibP);
-  $("#vibFecha").textContent = "relevamiento " + fD(D(last[0]));
-  $("#vibSub").textContent = `Medición periódica con equipo portátil (planilla VIBR TTCC) · PC ${PLANTAS[vibP].nombre} · ${F.length} mediciones · alarma y paro ${VIB[vibP].limites === "planilla" ? "según planilla" : "de Tratayén (mismo modelo)"}.`;
-  // barras % alarma
-  const host = $("#vibPct"); host.innerHTML = "";
-  const rows = []; VIB_PUNTOS.forEach((pt, i) => vibCols(i).forEach((c, k) => rows.push({pt, ax: pt.ax[k], k, v: last[c], pct: Math.abs(last[c]) / pt.alarma * 100})));
-  const W = Math.max(host.clientWidth, 260), rh = 13, gap = 7, m = {l: 112, r: 44, t: 6, b: 20};
-  let y = m.t; const ypos = []; let prev = null;
-  rows.forEach(r => { if (prev && prev !== r.pt) y += gap; ypos.push(y); y += rh + 2; prev = r.pt; });
-  const H = y + m.b, svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Porcentaje del valor de alarma por punto"}, host);
-  const xm = Math.max(110, ...rows.map(r => r.pct)), X = v => m.l + v / xm * (W - m.l - m.r);
-  [0, 25, 50, 75, 100].forEach(v => { el("line", {x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, stroke: "var(--grid)"}, svg); const t = el("text", {x: X(v), y: H - 5, "text-anchor": "middle"}, svg); t.textContent = v + " %"; });
-  rows.forEach((r, i) => { const yy = ypos[i];
-    if (r.k === 0){ const t = el("text", {x: m.l - 8, y: yy + (r.pt.ax.length > 1 ? rh + 2 : rh / 2 + 4), "text-anchor": "end", style: "fill:var(--ink);font-family:var(--f-disp);font-size:12px;font-weight:600"}, svg); t.textContent = r.pt.n; }
-    const col = r.k === 0 ? "var(--s3)" : "var(--s4)", w = Math.max(2, X(r.pct) - m.l);
-    el("path", {d: `M${m.l},${yy} h${w - 4} a4,4 0 0 1 4,4 v${rh - 8} a4,4 0 0 1 -4,4 h${-(w - 4)} z`, fill: col}, svg);
-    const t = el("text", {x: m.l + w + 5, y: yy + rh - 2}, svg); t.textContent = fmtN(r.pct, 0) + " %";
-    const hit = el("rect", {x: 0, y: yy - 1, width: W, height: rh + 3, fill: "transparent"}, svg);
-    hit.addEventListener("mousemove", () => showTip(host, (m.l + w) * host.clientWidth / W, yy, `<div>${r.pt.n}${r.ax !== "—" ? " · " + r.ax : ""}</div><div>Lectura <b>${fmt(r.v)}</b> ${r.pt.u}</div><div>Alarma <b>${fmt(r.pt.alarma)}</b> · Paro <b>${fmt(r.pt.paro)}</b></div><div><b>${fmtN(r.pct, 0)} %</b> del valor de alarma</div>`));
-    hit.addEventListener("mouseleave", hideTip); });
-  el("line", {x1: X(UMBRAL), x2: X(UMBRAL), y1: m.t - 2, y2: H - m.b, stroke: "var(--thr)", "stroke-width": 1.5, "stroke-dasharray": "4 3"}, svg);
-  el("line", {x1: X(100), x2: X(100), y1: m.t - 2, y2: H - m.b, stroke: "var(--thr)", "stroke-width": 1.5}, svg);
-  // KPIs
-  const top = rows.slice().sort((a, b) => b.pct - a.pct)[0];
-  const rpm = F.map(f => f[1]);
-  $("#vibKpis").innerHTML = `<div class="kpi"><span>Estado</span><b>${pill(ve.e)}</b></div>
-    <div class="kpi"><span>Punto más cargado</span><b>${fmtN(top.pct, 0)} %</b><em>${top.pt.n}${top.ax !== "—" ? " " + top.ax : ""} · ${fmt(top.v)} de ${fmt(top.pt.alarma)}</em></div>
-    <div class="kpi"><span>RPM GG (relativa)</span><b>${fmt(last[1])}</b><em>rango ${fmt(Math.min(...rpm))}–${fmt(Math.max(...rpm))}</em></div>
-    <div class="kpi"><span>Mediciones</span><b>${F.length}</b><em>${fD(D(F[0][0]))} → ${fD(D(last[0]))}</em></div>`;
-  $("#vibNote").innerHTML = `Todos los puntos están por debajo del ${fmtN(Math.ceil(ve.pct / 5) * 5, 0)} % del valor de alarma. Cojinete axial: se evalúa el valor absoluto de cada sonda.`;
-  // small multiples
-  $("#vibSm").innerHTML = VIB_PUNTOS.map((pt, i) => `<div class="panel"><h4>${pt.n}<span>alarma ${fmt(pt.alarma)} · paro ${fmt(pt.paro)} ${pt.u}</span></h4><div class="chart" id="vsm${i}" style="margin-top:6px"></div></div>`).join("");
-  VIB_PUNTOS.forEach((pt, i) => { const cs = vibCols(i);
-    lineChart($("#vsm" + i), {h: 130, seq: true, unit: pt.u, aria: pt.n, zero: !pt.abs,
-      series: cs.map((c, k) => ({name: pt.ax.length > 1 ? (pt.abs ? "Sonda " : "Eje ") + pt.ax[k] : pt.n, color: k ? "var(--s4)" : "var(--s3)", pts: F.map(f => [D(f[0]), f[c]])})),
-      refs: [{v: pt.alarma, label: "alarma", dash: true}, {v: pt.paro, label: "paro"}]}); });
+/* ---------- visor a pantalla completa ---------- */
+const VS = {tag: null, tag2: "", w: null, pl: ["TTY", "SQL"], alarma: false, foco: null};
+const opVars = sel => SCADA.map(s => `<optgroup label="${esc(s.t)}">${s.vars.map(v => `<option value="${v.tag}"${v.tag === sel ? " selected" : ""}>${esc(v.n)} (${v.u})</option>`).join("")}</optgroup>`).join("");
+function abrirVisor(tag, desde){ hideTip(); Object.assign(VS, {tag, tag2: "", w: win.slice(), pl: ["TTY", "SQL"], alarma: false, foco: desde});
+  $("#visor").hidden = false; document.body.style.overflow = "hidden"; ["header.top", "main", "footer"].forEach(q => { $(q).inert = true; });
+  $("#vSel").innerHTML = opVars(tag); $("#vCmp").innerHTML = `<option value="">Ninguna</option>` + opVars(""); pintaVisor(); $("#vX").focus(); }
+function cerrarVisor(){ if ($("#visor").hidden) return; hideTip(); $("#visor").hidden = true; document.body.style.overflow = ""; ["header.top", "main", "footer"].forEach(q => { $(q).inert = false; });
+  if (VS.foco){ const b = VS.foco.classList.contains("amp") ? VS.foco : VS.foco.parentElement.querySelector(".amp"); b.focus({preventScroll: true}); } }
+function setV(w){ VS.w = ajusta(w); pintaVisor(); }
+function pintaVisor(){
+  const v = VARS().find(q => q.tag === VS.tag), al = alarmaDe(VS.tag);
+  $("#vTit").innerHTML = `${esc(v.n)} <span class="un">${v.u}</span>`; $("#vSis").textContent = v.s.t + (v.tag.startsWith("AN_") ? " · " + v.tag : "");
+  $("#vPl").innerHTML = ["TTY", "SQL"].map(p => `<button class="chip" aria-pressed="${VS.pl.includes(p)}" data-p="${p}"><i style="background:${PC[p]}"></i>${PLANTAS[p].nombre}</button>`).join("") + (al ? `<button class="chip" aria-pressed="${VS.alarma}" data-al="1">Ver alarma (${fmt(al.alarma)} µm)</button>` : "");
+  $("#vPl").querySelectorAll("button").forEach(b => b.onclick = () => { if (b.dataset.al) VS.alarma = !VS.alarma; else { const p = b.dataset.p, q = VS.pl.includes(p) ? VS.pl.filter(x => x !== p) : ["TTY", "SQL"].filter(x => x === p || VS.pl.includes(x)); if (q.length) VS.pl = q; }
+    const id = b.dataset.p ? `[data-p="${b.dataset.p}"]` : "[data-al]"; pintaVisor(); $("#vPl " + id).focus(); });
+  barraFechas($("#vBar"), () => VS.w, setV); dibujaVisor(); }
+function dibujaVisor(){
+  const filas = [VS.tag].concat(VS.tag2 || []).flatMap(t => { const q = VARS().find(x => x.tag === t); return VS.pl.map(p => { const [a, n, x] = statWin(p, t, VS.w); return `<tr><td>${esc(q.n)}</td><td class="l"><i class="mark" style="background:${PC[p]}"></i>${PLANTAS[p].nombre}</td><td class="n">${fmt(a)}</td><td class="n">${fmt(n)}</td><td class="n">${fmt(x)}</td><td class="n">${q.u}</td></tr>`; }); }).join("");
+  $("#vTab").innerHTML = `<thead><tr><th>Variable</th><th class="l">Planta</th><th>Promedio</th><th>Mínimo</th><th>Máximo</th><th>Unidad</th></tr></thead><tbody>${filas}</tbody>`;
+  $("#vG1").innerHTML = $("#vG2").innerHTML = ""; $("#vC2").hidden = !VS.tag2;
+  const cuerpo = $("#vG1").parentElement, alto = Math.max(200, (cuerpo.clientHeight - ($("#vOv").offsetHeight || 60) - (VS.tag2 ? 56 : 12)) / (VS.tag2 ? 2 : 1));
+  const uno = (h, tag) => { const al = alarmaDe(tag), on = VS.alarma && al; grafVar(h, tag, VS.w, Math.floor(alto), {plantas: VS.pl, extra: on ? {refs: [{v: al.alarma, label: "alarma " + fmt(al.alarma), dash: true, inScale: true}]} : {}}); zoomArrastre(h); };
+  uno($("#vG1"), VS.tag); $("#vC2").hidden = !VS.tag2; if (VS.tag2){ const q = VARS().find(x => x.tag === VS.tag2); $("#vT2").innerHTML = `${esc(q.n)} <span class="un">${q.u}</span>`; uno($("#vG2"), VS.tag2); }
+  panorama();
 }
+/* arrastrar sobre el gráfico = acercar ese tramo; rueda = acercar o alejar; doble clic = todo el período */
+function zoomArrastre(h){
+  const svg = h.querySelector("svg"); if (!svg) return; const W = svg.viewBox.baseVal.width, H = svg.viewBox.baseVal.height, L = 40, A = W - 50, n = nDias(VS.w);
+  const px = e => { const r = svg.getBoundingClientRect(); return Math.min(L + A, Math.max(L, (e.clientX - r.left) * W / r.width)); }, dia = x => Math.min(n - 1, Math.max(0, Math.floor((x - L) / A * n)));
+  let x0 = null, box = null; svg.style.cursor = "crosshair"; svg.style.touchAction = "pan-y";
+  svg.addEventListener("pointerdown", e => { if (e.button) return; x0 = px(e); box = el("rect", {x: x0, y: 10, width: 0, height: H - 32, fill: "var(--s1)", opacity: .16, "pointer-events": "none"}, svg); try { svg.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
+  svg.addEventListener("pointermove", e => { if (x0 == null) return; const x = px(e); box.setAttribute("x", Math.min(x, x0)); box.setAttribute("width", Math.abs(x - x0)); });
+  const fin = e => { if (x0 == null) return; const x = px(e), a = Math.min(x, x0), b = Math.max(x, x0); x0 = null; box.remove(); if (e.type === "pointerup" && b - a > 12) setV([sumaD(VS.w[0], dia(a)), sumaD(VS.w[0], dia(b))]); };
+  svg.addEventListener("pointerup", fin); svg.addEventListener("pointercancel", fin);
+  svg.addEventListener("dblclick", () => setV(DOM()));
+  svg.addEventListener("wheel", e => { e.preventDefault(); const c = dia(px(e)), k = e.deltaY < 0 ? .75 : 1.34; let m = Math.round(n * k); if (m === n) m += k < 1 ? -1 : 1; m = Math.max(3, m); setV([sumaD(VS.w[0], Math.round(c - c / n * m)), sumaD(VS.w[0], Math.round(c - c / n * m) + m - 1)]); }, {passive: false});
+}
+/* panorama del año: la ventana se arrastra para desplazarse en el tiempo; los bordes cambian el largo */
+function panorama(){
+  const h = $("#vOv"), T = DOM(), tot = nDias(T); h.innerHTML = ""; const W = Math.max(h.clientWidth, 260), H = 64, L = 40, A = W - 50, svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Panorama del año con la ventana visible"}, h);
+  const X = d => L + (d - T[0]) / 864e5 / tot * A, ss = VS.pl.map(p => [p, serie(p, VS.tag)]), ys = ss.flatMap(([, q]) => q.map(z => z[1])); if (!ys.length) return;
+  const lo = Math.min(...ys), hi = Math.max(...ys), Y = v => 42 - (v - lo) / (hi - lo || 1) * 36;
+  ejeFechas(svg, X, T, W, H, {l: L, r: 10, t: 4, b: 20});
+  ss.forEach(([p, q]) => el("path", {d: q.map((z, i) => (i && z[0] - q[i - 1][0] < 13e7 ? "L" : "M") + X(z[0]).toFixed(1) + "," + Y(z[1]).toFixed(1)).join(""), fill: "none", stroke: PC[p], "stroke-width": 1.2}, svg));
+  const r = el("rect", {y: 3, height: 42, rx: 3, fill: "var(--s1)", "fill-opacity": .14, stroke: "var(--s1)", "stroke-width": 1.5}, svg), b1 = el("rect", {y: 13, width: 6, height: 22, rx: 3, fill: "var(--s1)"}, svg), b2 = el("rect", {y: 13, width: 6, height: 22, rx: 3, fill: "var(--s1)"}, svg);
+  const pon = w => { const a = X(w[0]), b = X(sumaD(w[1], 1)); r.setAttribute("x", a); r.setAttribute("width", Math.max(4, b - a)); b1.setAttribute("x", a - 3); b2.setAttribute("x", b - 3); }; pon(VS.w);
+  svg.style.touchAction = "none"; svg.style.cursor = "grab"; let g = null;
+  const px = e => { const q = svg.getBoundingClientRect(); return (e.clientX - q.left) * W / q.width; };
+  svg.addEventListener("pointerdown", e => { const x = px(e), a = X(VS.w[0]), b = X(sumaD(VS.w[1], 1)); let w = VS.w; const modo = Math.abs(x - a) < 10 ? "a" : Math.abs(x - b) < 10 ? "b" : "m";
+    if (modo === "m" && (x < a || x > b)){ const n = nDias(w), c = Math.round((x - L) / A * tot - n / 2); w = ajusta([sumaD(T[0], c), sumaD(T[0], c + n - 1)]); pon(w); }
+    g = {x, w, modo, act: w}; svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+  svg.addEventListener("pointermove", e => { if (!g) return; const k = Math.round((px(e) - g.x) / A * tot); let [a, b] = g.w;
+    if (g.modo === "m"){ a = sumaD(a, k); b = sumaD(b, k); } else if (g.modo === "a"){ a = sumaD(a, k); if (a < T[0]) a = T[0]; if (a > sumaD(b, -2)) a = sumaD(b, -2); } else { b = sumaD(b, k); if (b > T[1]) b = T[1]; if (b < sumaD(a, 2)) b = sumaD(a, 2); }
+    g.act = ajusta([a, b]); pon(g.act); });
+  const fin = () => { if (!g) return; const w = g.act; g = null; setV(w); }; svg.addEventListener("pointerup", fin); svg.addEventListener("pointercancel", fin);
+}
+function csvVisor(){
+  const ts = [VS.tag].concat(VS.tag2 || []), cab = ["Fecha", "Planta"].concat(ts.flatMap(t => { const q = VARS().find(x => x.tag === t); return t === "hop" ? [`${q.n} (${q.u})`] : ["promedio", "mínimo", "máximo"].map(k => `${q.n} ${k} (${q.u})`); }));
+  const num1 = v => v == null ? "" : String(v).replace(".", ","), out = [cab];
+  VS.pl.forEach(p => { const S = SD(p); S.dias.forEach((d, i) => { const t = D(d); if (t < VS.w[0] || t > VS.w[1]) return; out.push([d.split("-").reverse().join("/"), PLANTAS[p].nombre].concat(ts.flatMap(q => q === "hop" ? [num1(S.hop[i])] : ["a", "n", "x"].map(k => num1(S.v[q][k][i]))))); }); });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + out.map(r => r.join(";")).join("\r\n")], {type: "text/csv;charset=utf-8"})); a.download = `${VS.tag}_${iso(VS.w[0])}_${iso(VS.w[1])}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+$("#vSel").onchange = e => { VS.tag = e.target.value; pintaVisor(); }; $("#vCmp").onchange = e => { VS.tag2 = e.target.value; pintaVisor(); };
+$("#vX").onclick = cerrarVisor; $("#vCsv").onclick = csvVisor;
+document.addEventListener("keydown", e => { if ($("#visor").hidden) return; if (e.key === "Escape") return cerrarVisor();
+  if (/INPUT|SELECT/.test(e.target.tagName)) return; const q = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (q){ const k = Math.max(1, Math.round(nDias(VS.w) * .25)) * q; setV([sumaD(VS.w[0], k), sumaD(VS.w[1], k)]); e.preventDefault(); } });
 
 /* ---------- Aceite ---------- */
 function seqColor(pct){ const t = Math.min(1, pct / 100); return `color-mix(in oklab, var(--s1) ${Math.round(8 + t * 70)}%, var(--panel))`; }
@@ -735,10 +845,10 @@ function renderAceite(){
       <p class="note" style="margin:4px 0 10px">Diagnóstico de laboratorio (última muestra): ${A.diag}. Color de celda = % del límite máximo (más intenso, más cerca).</p>
       <div class="tbl-wrap"><table class="heat">${head}${body}</table></div></div>`; }).join("");
   ["TTY","SQL"].forEach(p => { const A = ACEITE[p];
-    lineChart($("#visc" + p), {h: 150, gapDays: 400, unit: "cSt", band: A.visc, yMin: A.visc[0] - 1, yMax: A.visc[1] + 1, aria: "Viscosidad " + PLANTAS[p].nombre,
+    lineChart($("#visc" + p), {h: 230, gapDays: 400, unit: "cSt", band: A.visc, yMin: A.visc[0] - 1, yMax: A.visc[1] + 1, aria: "Viscosidad " + PLANTAS[p].nombre,
       series: [{name: PLANTAS[p].nombre, color: PC[p], pts: A.muestras.map(m => [D(m[0]), m[2][0], m[1].toLocaleString("es-AR") + " h"])}]}); });
   [["na", "#naChart", 30], ["ni", "#niChart", 5]].forEach(([k, id, lim]) => { const i = ACEITE_ORDEN.indexOf(k);
-    lineChart($(id), {h: 150, gapDays: 400, unit: "ppm", zero: true, aria: k, refs: [{v: lim, label: "límite " + lim}],
+    lineChart($(id), {h: 230, gapDays: 400, unit: "ppm", zero: true, aria: k, refs: [{v: lim, label: "límite " + lim}],
       series: ["TTY","SQL"].map(p => ({name: PLANTAS[p].nombre, color: PC[p], pts: ACEITE[p].muestras.map(m => [D(m[0]), m[2][i], m[1].toLocaleString("es-AR") + " h"])}))}); });
   // bullets oxidación
   $("#oxBul").innerHTML = OXID.map((o, i) => `<div class="vn">${esc(o.n)}<small>${esc(o.ref)}</small></div><div class="tr first" data-o="${i}" data-p="TTY"></div><div class="tr" data-o="${i}" data-p="SQL"></div>`).join("");
@@ -771,11 +881,9 @@ function renderHal(){
 }
 
 /* ---------- init ---------- */
-document.querySelectorAll("#vibSeg button").forEach(b => b.addEventListener("click", () => {
-  vibP = b.dataset.p; document.querySelectorAll("#vibSeg button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderVib(); }));
-function all(){ renderResumen(); renderSCADA(); renderVib(); renderAceite(); renderHal(); }
-cargar().then(({raw, src}) => { prep(raw); all(); $("#fuenteDatos").textContent = "Vibraciones, aceite y hallazgos: " + src + ". Condición operativa: archivos scada_<período>.js del repositorio."; });
-let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { drawSCADA(); renderVib(); renderAceite(); }, 150); });
+function all(){ renderResumen(); renderSCADA(); renderAceite(); renderHal(); }
+Promise.all([cargar(), cargarNov()]).then(([{raw, src}, [ev, srcNov]]) => { prep(raw); prepNov(ev); all(); $("#fuenteDatos").textContent = "Aceite y hallazgos: " + src + ". Novedades de paradas: " + srcNov + ". Condición operativa: archivos scada_<período>.js del repositorio."; });
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { drawSCADA(); renderAceite(); if (!$("#visor").hidden) dibujaVisor(); }, 150); });
 
 </script>
 </body></html>
